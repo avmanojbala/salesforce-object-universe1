@@ -33,9 +33,22 @@ test('Account children derived from Contact.AccountId', () => {
   const kids = repo.getObject('Account').children;
   assert.ok(kids.some((c) => c.fromObject === 'Contact' && c.fromField === 'AccountId' && c.source === 'derived_from_relationships'));
 });
-test('out-of-catalog targets flagged', () =>
-  assert.equal(repo.getObject('Opportunity').parents.find((p) => p.toObject === 'Pricebook2').toInCatalog, false));
-test('search treats LIKE wildcards literally', () => assert.equal(repo.listObjects({ q: '%' }).length, 0));
+test('out-of-catalog targets flagged', () => {
+  const names = new Set(repo.listObjects({}).map((o) => o.apiName));
+  let checked = 0;
+  for (const n of names) {
+    for (const p of repo.getObject(n).parents) {
+      assert.equal(p.toInCatalog, names.has(p.toObject), `${n} -> ${p.toObject}`);
+      checked++;
+    }
+  }
+  assert.ok(checked > 0);
+});
+test('search treats LIKE wildcards literally', () => {
+  // an unescaped % would match every object; literal % only matches text that contains it
+  assert.ok(repo.listObjects({ q: '%' }).length < repo.listObjects({}).length);
+  assert.equal(repo.listObjects({ q: 'zzzz%' }).length, 0);
+});
 
 test('version status derives only from documented introduction versions', () => {
   const acct = repo.getObject('Account', '60.0').fields;
