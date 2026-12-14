@@ -1,0 +1,3827 @@
+{
+  "apiName": "Contract",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Represents a contract (a business agreement) associated with an Account.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "create()",
+        "delete()",
+        "describeLayout()",
+        "describeSObjects()",
+        "getDeleted()",
+        "getUpdated()",
+        "query()",
+        "retrieve()",
+        "search()",
+        "undelete()",
+        "update()",
+        "upsert()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "associatedObjects",
+      "value": [
+        {
+          "name": "AccountChangeEvent",
+          "introduced": "46.0"
+        },
+        {
+          "name": "ContractFeed",
+          "introduced": "18.0"
+        },
+        {
+          "name": "ContractHistory",
+          "introduced": null
+        }
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "usage",
+      "value": "The Contract object represents a business agreement.\nThe Status field specifies the current state of a contract. Status strings (defined in the ContractStatus object) represent its current state (Draft, InApproval, or Activated).\nClient applications must initially create a Contract in a non-Activated state. Client applications can subsequently activate a Contract by updating it and setting the value in its Status field to Activated; however, the Status field is the only field you can update when activating the Contract.\nAfter a Contract has been activated, your client application can’t change its status; however, before activation, your client application can change the status value from Draft to InApproval via the API. Also, your client application can delete contracts whose status is Draft or InApproval but not when a contract status is Activated.\nClient applications can use the API to create, update, delete, and query any Attachment associated with a contract.",
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "Contract — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "AccountId",
+      "dataType": "reference",
+      "label": null,
+      "description": "Required. ID of the Account associated with this contract.\nThis field is a relationship field.",
+      "referenceTo": [
+        "Account"
+      ],
+      "relationshipName": "Account",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#accountid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ActivatedById",
+      "dataType": "reference",
+      "label": null,
+      "description": "ID of the User who activated this contract.\nThis field is a relationship field.",
+      "referenceTo": [
+        "User"
+      ],
+      "relationshipName": "ActivatedBy",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#activatedbyid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ActivatedDate",
+      "dataType": "datetime",
+      "label": null,
+      "description": "Date and time when this contract was activated.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#activateddate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ActivityMetricId",
+      "dataType": "reference",
+      "label": null,
+      "description": "When Einstein Activity Capture with Activity Metrics is enabled, the ID of the related activity metric.\nThis field is a relationship field.",
+      "referenceTo": [
+        "ActivityMetric"
+      ],
+      "relationshipName": "ActivityMetric",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#activitymetricid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ActivityMetricRollupId",
+      "dataType": "reference",
+      "label": null,
+      "description": "When Einstein Activity Capture with Activity Metrics is enabled, the ID of the related activity metric rollup.\nThis field is a relationship field.",
+      "referenceTo": [
+        "ActivityMetricRollup"
+      ],
+      "relationshipName": "ActivityMetricRollup",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#activitymetricrollupid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "AggregationStrategy",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The aggregation strategy when creating a pricing contract.\nValid value is Cumulative. This field is available with Revenue Cloud in API version 64.0 and later.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "64.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#aggregationstrategy",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "64.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "AmendedContractId",
+      "dataType": "reference",
+      "label": null,
+      "description": null,
+      "referenceTo": [
+        "Contract"
+      ],
+      "relationshipName": "AmendedContract",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#amendedcontractid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "AutoRenewCode",
+      "dataType": "picklist",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#autorenewcode",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BalanceDue",
+      "dataType": "currency",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#balancedue",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BankAccountName",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#bankaccountname",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BankAccountType",
+      "dataType": "picklist",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#bankaccounttype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BankAddress",
+      "dataType": "address",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#bankaddress",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BankBranchCode",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#bankbranchcode",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BankCity",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#bankcity",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BankCode",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#bankcode",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BankCountry",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#bankcountry",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BankCountryCode",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#bankcountrycode",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BankGeocodeAccuracy",
+      "dataType": "picklist",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#bankgeocodeaccuracy",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BankLatitude",
+      "dataType": "double",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#banklatitude",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BankLongitude",
+      "dataType": "double",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#banklongitude",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BankName",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#bankname",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BankPostalCode",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#bankpostalcode",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BankReferenceNumber",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#bankreferencenumber",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BankState",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#bankstate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BankStateCode",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#bankstatecode",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BankStreet",
+      "dataType": "textarea",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#bankstreet",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BillingAddress",
+      "dataType": "address",
+      "label": null,
+      "description": "The compound form of the billing address. Read-only. See Address Compound Fields for details on compound address fields.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#billingaddress",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BillingCity",
+      "dataType": "string",
+      "label": null,
+      "description": "Details for the billing address. The maximum size is 40 characters.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#billingcity",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BillingCompany",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#billingcompany",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BillingCountry",
+      "dataType": "string",
+      "label": null,
+      "description": "Details for the billing address of this account. The maximum size is 80 characters.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#billingcountry",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BillingCountryCode",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The ISO country code for the contract’s billing address.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#billingcountrycode",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BillingEmail",
+      "dataType": "email",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#billingemail",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BillingFax",
+      "dataType": "phone",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#billingfax",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BillingFirstName",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#billingfirstname",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BillingGeocodeAccuracy",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The accuracy of the geocode for the billing address.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Address — Address",
+        "Block — Block",
+        "City — City",
+        "County — County",
+        "ExtendedZip — ExtendedZip",
+        "NearAddress — NearAddress",
+        "Neighborhood — Neighborhood",
+        "State — State",
+        "Street — Street",
+        "Unknown — Unknown",
+        "Zip — Zip"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#billinggeocodeaccuracy",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BillingInformalName",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#billinginformalname",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BillingLanguage",
+      "dataType": "picklist",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#billinglanguage",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BillingLastName",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#billinglastname",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BillingLatitude",
+      "dataType": "double",
+      "label": null,
+      "description": "Used with BillingLongitude to specify the precise geolocation of a billing address. Acceptable values are numbers between –90 and 90 with up to 15 decimal places.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#billinglatitude",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BillingLongitude",
+      "dataType": "double",
+      "label": null,
+      "description": "Used with BillingLatitude to specify the precise geolocation of a billing address. Acceptable values are numbers between –180 and 180 with up to 15 decimal places.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#billinglongitude",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BillingMiddleName",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#billingmiddlename",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BillingName",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#billingname",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BillingPhone",
+      "dataType": "phone",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#billingphone",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BillingPostalCode",
+      "dataType": "string",
+      "label": null,
+      "description": "Details for the billing address of this account. The maximum size is 20 characters.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#billingpostalcode",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BillingSalutation",
+      "dataType": "picklist",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#billingsalutation",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BillingState",
+      "dataType": "string",
+      "label": null,
+      "description": "Details for the billing address. The maximum size is 80 characters.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#billingstate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BillingStateCode",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The ISO state code for the contract’s billing address.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#billingstatecode",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BillingStreet",
+      "dataType": "textarea",
+      "label": null,
+      "description": "Street address for the billing address.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#billingstreet",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BillingSuffix",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#billingsuffix",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "CompanySignedDate",
+      "dataType": "date",
+      "label": null,
+      "description": "The date your organization signed the contract.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#companysigneddate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "CompanySignedId",
+      "dataType": "reference",
+      "label": null,
+      "description": "ID of the user who signed the contract.\nThis field is a relationship field.",
+      "referenceTo": [
+        "User"
+      ],
+      "relationshipName": "CompanySigned",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#companysignedid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ContractDocVersionCount",
+      "dataType": "int",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#contractdocversioncount",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ContractDocumentVersionId",
+      "dataType": "reference",
+      "label": null,
+      "description": null,
+      "referenceTo": [
+        "ContractDocumentVersion"
+      ],
+      "relationshipName": "ContractDocumentVersion",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#contractdocumentversionid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ContractNumber",
+      "dataType": "string",
+      "label": null,
+      "description": "Number of the contract.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Autonumber",
+        "Defaulted on create",
+        "Filter",
+        "idLookup",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#contractnumber",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ContractTerm",
+      "dataType": "int",
+      "label": null,
+      "description": "Number of months that the contract is valid.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#contractterm",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ContractType",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "56.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#contracttype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "56.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "CreditCardExpirationDate",
+      "dataType": "date",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#creditcardexpirationdate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "CreditCardType",
+      "dataType": "picklist",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#creditcardtype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "CustomerExpirationNotice",
+      "dataType": "picklist",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#customerexpirationnotice",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "CustomerSignedDate",
+      "dataType": "date",
+      "label": null,
+      "description": "The date when the customer signed the contract.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#customersigneddate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "CustomerSignedId",
+      "dataType": "reference",
+      "label": null,
+      "description": "ID of the Contact who signed this contract.\nThis field is a relationship field.",
+      "referenceTo": [
+        "Contact"
+      ],
+      "relationshipName": "CustomerSigned",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#customersignedid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "CustomerSignedTitle",
+      "dataType": "string",
+      "label": null,
+      "description": "Title of the customer who signed the contract.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#customersignedtitle",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Description",
+      "dataType": "textarea",
+      "label": null,
+      "description": "Description of the contract.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Nillable",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#description",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "EndDate",
+      "dataType": "date",
+      "label": null,
+      "description": "Read-only. Calculated end date of the contract. This value is calculated by adding the ContractTerm to the StartDate. If the Auto-calculate Contract End Date setting is disabled, the contract end date is editable.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#enddate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ExternalContractReference",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#externalcontractreference",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "HasContractCotermination",
+      "dataType": "boolean",
+      "label": null,
+      "description": "Indicates whether the contract can be coterminated (true) or not (false).\nThe default value is false. This field is available with Revenue Cloud in API version 65.0 and later.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "65.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#hascontractcotermination",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "65.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "HasPurchaseRule",
+      "dataType": "boolean",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#haspurchaserule",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "InvoiceDispatchMethod",
+      "dataType": "picklist",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#invoicedispatchmethod",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "IsAssociatedWithClm",
+      "dataType": "boolean",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "56.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#isassociatedwithclm",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "56.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "IsDunningSuppressed",
+      "dataType": "boolean",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#isdunningsuppressed",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "IsPricingContract",
+      "dataType": "boolean",
+      "label": null,
+      "description": "Indicates whether the contract has related contract item prices (true) or if there are no contract item prices for the contract (false). This field is available with Revenue Cloud in API version 63.0 and later.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": "63.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#ispricingcontract",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "63.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "IsRenewalProcessEnabled",
+      "dataType": "boolean",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#isrenewalprocessenabled",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "IsStandard",
+      "dataType": "boolean",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#isstandard",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastActivityDate",
+      "dataType": "date",
+      "label": null,
+      "description": "Value is the most recent:\nThe due date of the most recent event is logged against the record.\nThe due date of the most recently closed task associated with the record.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#lastactivitydate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastApprovedDate",
+      "dataType": "datetime",
+      "label": null,
+      "description": "Last date the contract was approved.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#lastapproveddate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastDunningDate",
+      "dataType": "datetime",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#lastdunningdate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LifetimeValue",
+      "dataType": "currency",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#lifetimevalue",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LocaleCode",
+      "dataType": "picklist",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#localecode",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Name",
+      "dataType": "string",
+      "label": null,
+      "description": "The name of the Contract.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#name",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "NameOnCreditCard",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#nameoncreditcard",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "NeedsDeprovision",
+      "dataType": "boolean",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "10.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#needsdeprovision",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "10.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "OfferExpirationDate",
+      "dataType": "date",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#offerexpirationdate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "OrderPrebillDays",
+      "dataType": "int",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#orderprebilldays",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "OwnerExpirationNotice",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Number of days ahead of the contract end date (15, 30, 45, 60, 90, and 120). Used to notify the owner in advance that the contract is ending.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#ownerexpirationnotice",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ParentContractId",
+      "dataType": "reference",
+      "label": null,
+      "description": null,
+      "referenceTo": [
+        "Contract"
+      ],
+      "relationshipName": "ParentContract",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#parentcontractid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "PaymentTerm",
+      "dataType": "picklist",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#paymentterm",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "PaymentType",
+      "dataType": "picklist",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#paymenttype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "PreviousContractId",
+      "dataType": "reference",
+      "label": null,
+      "description": null,
+      "referenceTo": [
+        "Contract"
+      ],
+      "relationshipName": "PreviousContract",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#previouscontractid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Pricebook2Id",
+      "dataType": "reference",
+      "label": null,
+      "description": "ID of the pricebook, if any, associated with this contract.",
+      "referenceTo": [
+        "Pricebook2"
+      ],
+      "relationshipName": "Pricebook2",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "2.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#pricebook2id",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "2.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "PricingSource",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Source of the pricing for the contract.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "60.0",
+      "possibleValues": [
+        "LastTransaction — LastTransaction",
+        "PriceBookListPrice — PriceBookListPrice — Price Book or List Price"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#pricingsource",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "60.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ProgramId",
+      "dataType": "reference",
+      "label": null,
+      "description": null,
+      "referenceTo": [
+        "Program"
+      ],
+      "relationshipName": "Program",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "68.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#programid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "68.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RampUpliftType",
+      "dataType": "picklist",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "68.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#rampuplifttype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "68.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RenewalDays",
+      "dataType": "int",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#renewaldays",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RenewalNotificationDate",
+      "dataType": "date",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#renewalnotificationdate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RenewalNotificationTerm",
+      "dataType": "int",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#renewalnotificationterm",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RenewalNotificationTermUnit",
+      "dataType": "picklist",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#renewalnotificationtermunit",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RenewalObjectName",
+      "dataType": "picklist",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#renewalobjectname",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RenewalTerm",
+      "dataType": "int",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#renewalterm",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RenewalTerm2",
+      "dataType": "double",
+      "label": null,
+      "description": "The default subscription term for renewals. For example, if the Renewal Term Unit is months and you want a 6-month term, set the Renewal Term to 6.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "58.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#renewalterm2",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "58.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RenewalTermUnit",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The unit of time for a subscription term.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "58.0",
+      "possibleValues": [
+        "Annual — Annual — UI label is Years",
+        "Months — Months",
+        "Quarterly — Quarterly — Available in API version 61.0 and later.",
+        "Semi-Annual — Semi-Annual — Available in API version 61.0 and later."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#renewaltermunit",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "58.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Salesrep1Id",
+      "dataType": "reference",
+      "label": null,
+      "description": null,
+      "referenceTo": [
+        "User"
+      ],
+      "relationshipName": "Salesrep1",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#salesrep1id",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Salesrep1Percent",
+      "dataType": "percent",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#salesrep1percent",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Salesrep2Id",
+      "dataType": "reference",
+      "label": null,
+      "description": null,
+      "referenceTo": [
+        "User"
+      ],
+      "relationshipName": "Salesrep2",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#salesrep2id",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Salesrep2Percent",
+      "dataType": "percent",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#salesrep2percent",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Salesrep3Id",
+      "dataType": "reference",
+      "label": null,
+      "description": null,
+      "referenceTo": [
+        "User"
+      ],
+      "relationshipName": "Salesrep3",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#salesrep3id",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Salesrep3Percent",
+      "dataType": "percent",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#salesrep3percent",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ShippingAddress",
+      "dataType": "address",
+      "label": null,
+      "description": "The compound form of the shipping address. Read-only. See Address Compound Fields for details on compound address fields.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#shippingaddress",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ShippingCity",
+      "dataType": "string",
+      "label": null,
+      "description": "Details of the shipping address. City maximum size is 40 characters.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#shippingcity",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ShippingCountry",
+      "dataType": "string",
+      "label": null,
+      "description": "Details of the shipping address. Country maximum size is 80 characters.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#shippingcountry",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ShippingCountryCode",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The ISO country code for the contract’s shipping address.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#shippingcountrycode",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ShippingGeocodeAccuracy",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The accuracy of the geocode for the shipping address.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "60.0",
+      "possibleValues": [
+        "Address — Address",
+        "Block — Block",
+        "City — City",
+        "County — County",
+        "ExtendedZip — ExtendedZip",
+        "NearAddress — NearAddress",
+        "Neighborhood — Neighborhood",
+        "State — State",
+        "Street — Street",
+        "Unknown — Unknown",
+        "Zip — Zip"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#shippinggeocodeaccuracy",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "60.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ShippingLatitude",
+      "dataType": "double",
+      "label": null,
+      "description": "Used with ShippingLongitude to specify the precise geolocation of a shipping address. Acceptable values are numbers between –90 and 90 with up to 15 decimal places.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#shippinglatitude",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ShippingLongitude",
+      "dataType": "double",
+      "label": null,
+      "description": "Used with ShippingLatitude to specify the precise geolocation of an address. Acceptable values are numbers between –180 and 180 with up to 15 decimal places.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#shippinglongitude",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ShippingPostalCode",
+      "dataType": "string",
+      "label": null,
+      "description": "Details of the shipping address. The postal code maximum size is 20 characters.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#shippingpostalcode",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ShippingState",
+      "dataType": "string",
+      "label": null,
+      "description": "Details of the shipping address. The maximum size for the state is 80 characters.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#shippingstate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ShippingStateCode",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The ISO state code for the contract’s shipping address.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#shippingstatecode",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ShippingStreet",
+      "dataType": "textarea",
+      "label": null,
+      "description": "The street address of the shipping address. The maximum size is 255 characters.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#shippingstreet",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "SourceOpportunityId",
+      "dataType": "reference",
+      "label": null,
+      "description": null,
+      "referenceTo": [
+        "Opportunity"
+      ],
+      "relationshipName": "SourceOpportunity",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#sourceopportunityid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "SourceOrderId",
+      "dataType": "reference",
+      "label": null,
+      "description": null,
+      "referenceTo": [
+        "Order"
+      ],
+      "relationshipName": "SourceOrder",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#sourceorderid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "SourceQuoteId",
+      "dataType": "reference",
+      "label": null,
+      "description": "ID of the source quote associated with this contract. This field is available with Revenue Cloud in API version 64.0 and later.\nThis field is a relationship field.",
+      "referenceTo": [
+        "Quote"
+      ],
+      "relationshipName": "SourceQuote",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#sourcequoteid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "SpecialTerms",
+      "dataType": "textarea",
+      "label": null,
+      "description": "Special terms that apply to the contract.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#specialterms",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "StartDate",
+      "dataType": "date",
+      "label": null,
+      "description": "Start date for this contract. The label is Contract Start Date.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#startdate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Status",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The picklist of values that indicate order status. Each value is within one of two status categories defined in StatusCode. For example, the status picklist may contain: Ready to Ship, Shipped, Received as values within the Activated StatusCode.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "60.0",
+      "possibleValues": [
+        "Activated — Activated",
+        "Draft — Draft",
+        "In Approval Process — In Approval Process"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#status",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "60.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "StatusCode",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The status category for the contract. A contract can be Draft, InApproval, or Activated. Label is Status Category.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": "60.0",
+      "possibleValues": [
+        "Activated — Activated",
+        "Draft — Draft",
+        "InApproval — InApproval"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#statuscode",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "60.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "TaxExemptionCode",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#taxexemptioncode",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "TerminationDateTime",
+      "dataType": "datetime",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#terminationdatetime",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "TerminationReason",
+      "dataType": "picklist",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#terminationreason",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "TerminationType",
+      "dataType": "picklist",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#terminationtype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "TotalBilled",
+      "dataType": "currency",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#totalbilled",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "TotalCredit",
+      "dataType": "currency",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#totalcredit",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "TotalPaid",
+      "dataType": "currency",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#totalpaid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "TotalWriteoff",
+      "dataType": "currency",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#totalwriteoff",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "UnitPriceUplift",
+      "dataType": "percent",
+      "label": null,
+      "description": "Indicates the percentage increase of a line item’s unit price. This field is available with Revenue Cloud in API version 64.0 and later.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "64.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contract.html#unitpriceuplift",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "64.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

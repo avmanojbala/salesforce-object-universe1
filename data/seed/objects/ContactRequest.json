@@ -1,0 +1,427 @@
+{
+  "apiName": "ContactRequest",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Represents a customer’s request for support to get back to them about an issue.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactrequest.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "create()",
+        "delete()",
+        "describeLayout()",
+        "describeSObjects()",
+        "getDeleted()",
+        "getUpdated()",
+        "query()",
+        "retrieve()",
+        "undelete()",
+        "update()",
+        "upsert()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactrequest.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "associatedObjects",
+      "value": [
+        {
+          "name": "ContactRequestOwnerSharingRule",
+          "introduced": null
+        },
+        {
+          "name": "ContactRequestShare",
+          "introduced": null
+        }
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactrequest.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "usage",
+      "value": "Contact request records are created when a customer fills out an online form. This form is created using a flow that uses the type ContactRequestFlow. There’s a guided setup experience to create this flow on the Customer Contact Requests page in Setup. You then add the flow to an Experience Cloud site using either the Flows component or the Contact Request Button & Flow component.\nContact Request works in Experience Cloud sites, whether they require authentication or not. Make sure that your users have the Run Flows permission, including your Guest User profile. Without this permission, members won’t see the button or the form to submit contact requests.\nBy default, all Standard User and System Administrator profiles have access to the object. Make sure that your users profiles, like service agents, have at least read access on the contact request object.\nYou can create queues for contact requests and route them with Omni-Channel.",
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactrequest.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "ContactRequest — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactrequest.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "AvailableCallbackAttempts",
+      "dataType": "int",
+      "label": null,
+      "description": "Specifies the number of retries that are possible for a voice callback. Applies to calls routed through Omni-Channel Unified Routing. Valid values are 0 through 5. The default is 0.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "66.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactrequest.html#availablecallbackattempts",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "66.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "DelayBetweenCallbackAttempts",
+      "dataType": "int",
+      "label": null,
+      "description": "Specifies the delay between voice callback attempts in minutes. Applies to calls routed through Omni-Channel Unified Routing. Valid values are 0 through 10,080, and the default is 0.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "66.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactrequest.html#delaybetweencallbackattempts",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "66.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "IsCallback",
+      "dataType": "boolean",
+      "label": null,
+      "description": "Determines how a voice call callback is handled after an agent accepts the callback work item.\nIf set to true, when an agent accepts the work item, the Omni-Channel utility doesn’t immediately dial the callback phone number. Instead, the agent can determine how to handle the call. For example, after the agent accepts the work item, they can view the callback details, transfer the call, or contact the end user at another phone number. If the agent makes a call by using click-to-dial, the call appears as a Callback call in the Omni-Channel utility.\nIf set to false, when the agent accepts the work item in the Omni-Channel utility, the contact request is opened. The agent can review callback details. If they call with click-to-dial, the call appears as an Outbound call in the Omni-Channel utility.\nThe default value is false.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "60.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactrequest.html#iscallback",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "60.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "IsPreviewCallback",
+      "dataType": "boolean",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "67.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactrequest.html#ispreviewcallback",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "67.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Name",
+      "dataType": "string",
+      "label": null,
+      "description": "The contact request number.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Autonumber",
+        "Defaulted on create",
+        "Filter",
+        "idLookup",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactrequest.html#name",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "PreferredChannel",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The channel the customer selected as their preferred method of communication in the contact request flow. For example:\nPhone",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactrequest.html#preferredchannel",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "PreferredPhone",
+      "dataType": "phone",
+      "label": null,
+      "description": "The phone number the customer provided when requesting help in the contact request flow.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactrequest.html#preferredphone",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RequestDescription",
+      "dataType": "textarea",
+      "label": null,
+      "description": "The description of the customer’s issue that they provided when requesting help in the contact request flow.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Nillable",
+        "Update"
+      ],
+      "introducedIn": "44.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactrequest.html#requestdescription",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "44.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RequestReason",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The reason the customer provided when requesting help in the contact request flow. These values are customizable in Object Manager. The default values are:\nAccount\nBilling\nCase\nGeneral\nOrder\nOther\nProduct",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "44.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactrequest.html#requestreason",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "44.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Status",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The status of the contact request. For example:\nAbandoned\nAttempted\nContacted\nNew\nFor voice callbacks initiated through a callback request, Salesforce doesn’t update the Status field value. It remains set to New.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactrequest.html#status",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "WhatId",
+      "dataType": "reference",
+      "label": null,
+      "description": "ID of the Salesforce record the contact request is related to, such as an account, case, opportunity, voice call, or work order.\nThis is a polymorphic relationship field.",
+      "referenceTo": [
+        "Account",
+        "Case",
+        "Opportunity",
+        "VoiceCall",
+        "WorkOrder",
+        "CustomEntityDataTemplate"
+      ],
+      "relationshipName": "What",
+      "childRelationshipName": null,
+      "polymorphic": true,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactrequest.html#whatid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "WhoId",
+      "dataType": "reference",
+      "label": null,
+      "description": "ID of the Salesforce contact record the contact request is related to, such as a contact, lead, or user.\nThis is a polymorphic relationship field.",
+      "referenceTo": [
+        "Contact",
+        "Lead",
+        "User"
+      ],
+      "relationshipName": "Who",
+      "childRelationshipName": null,
+      "polymorphic": true,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactrequest.html#whoid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

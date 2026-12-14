@@ -1,0 +1,515 @@
+{
+  "apiName": "SelfServiceUser",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Represents a Contact who has been enabled to use your organization’s Self-Service portal, where he or she can obtain online support.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-selfserviceuser.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "create()",
+        "describeSObjects()",
+        "getDeleted()",
+        "getUpdated()",
+        "query()",
+        "retrieve()",
+        "update()",
+        "upsert()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-selfserviceuser.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "specialAccessRules",
+      "value": [
+        "Customer Portal users can’t access this object."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-selfserviceuser.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "usage",
+      "value": "For security reasons, you can’t query Self-Service user passwords via the API or the user interface. However, the API allows you to set and reset Self-Service user passwords using the setPassword() and resetPassword() calls.\nSelfServiceUser records created from the API don’t cause a notification email to be sent. If you want to notify the user, you must send them an email after creating the user.",
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-selfserviceuser.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "SelfServiceUser — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-selfserviceuser.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "ContactId",
+      "dataType": "reference",
+      "label": null,
+      "description": "Required. All Self-Service users must be associated with a Contact. The contact’s email should match the Self-Service user email. The contact must have a value in the AccountId field or an error occurs.",
+      "referenceTo": [
+        "Contact"
+      ],
+      "relationshipName": "Contact",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-selfserviceuser.html#contactid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Email",
+      "dataType": "email",
+      "label": null,
+      "description": "Required. Make this the same as the email address for the Contact associated with this SelfServiceUser. Password resets and other system communication will be sent to this email address.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "idLookup",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-selfserviceuser.html#email",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "FirstName",
+      "dataType": "string",
+      "label": null,
+      "description": "First name of the Self-Service user.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-selfserviceuser.html#firstname",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "InformalName",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-selfserviceuser.html#informalname",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "IsActive",
+      "dataType": "boolean",
+      "label": null,
+      "description": "Indicates whether the Self-Service user is allowed to log in to the Self-Service portal (true) or not (false). Note that there is no way to delete a Self-Service user. They can only be marked as inactive.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-selfserviceuser.html#isactive",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LanguageLocaleKey",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Required. This is a restricted picklist field. It is the primary language for the user. All on-screen text in the Self-Service portal is displayed in this language.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-selfserviceuser.html#languagelocalekey",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastLoginDate",
+      "dataType": "datetime",
+      "label": null,
+      "description": "The date and time when the Self-Service user last logged in.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-selfserviceuser.html#lastlogindate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastName",
+      "dataType": "string",
+      "label": null,
+      "description": "Required. Last name of the Self-Service user.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-selfserviceuser.html#lastname",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LocaleSidKey",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Required. This is a restricted picklist field. The value of this field affects the formatting and parsing of values, especially numeric values, in the Self-Service portal. Values are two-letter codes that indicate language and sometimes language and country. The codes are based on ISO standards.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-selfserviceuser.html#localesidkey",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "MiddleName",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-selfserviceuser.html#middlename",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Name",
+      "dataType": "string",
+      "label": null,
+      "description": "Concatenation of FirstName and LastName. Limited to 203 characters, including whitespaces.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-selfserviceuser.html#name",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Salutation",
+      "dataType": "picklist",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-selfserviceuser.html#salutation",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Suffix",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-selfserviceuser.html#suffix",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "SuperUser",
+      "dataType": "boolean",
+      "label": null,
+      "description": "Indicates whether this Self-Service user is a super user with additional access on his or her company’s Self-Service portal (true) or not (false).",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-selfserviceuser.html#superuser",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "TimeZoneSidKey",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Required. This is a restricted picklist field. The time zone of a affects the offset used when displaying or entering times in the Self-Service portal.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-selfserviceuser.html#timezonesidkey",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Username",
+      "dataType": "string",
+      "label": null,
+      "description": "Required. This contains the name that a Self-Service user enters to log into the Self-Service portal. Value must be unique in your organization. If you try to create or update a user with a duplicate value, the operation is rejected and an error is returned.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "idLookup",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-selfserviceuser.html#username",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

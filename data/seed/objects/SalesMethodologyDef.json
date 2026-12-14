@@ -1,0 +1,312 @@
+{
+  "apiName": "SalesMethodologyDef",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Represents the template of criteria for a sales methodology.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salesmethodologydef.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "describeSObjects()",
+        "query()",
+        "retrieve()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salesmethodologydef.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "specialAccessRules",
+      "value": [
+        "To access this object turn on the userHasSalesMethodologyEnabled, OrgPreferences, SalesMethodologyPref, and PipelineInspectorUser permissions. To read records, users must have the userHasSalesMethodologyEnabled permission. To create, edit, or delete records, users must have the CustomizeApplication user permission."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salesmethodologydef.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "SalesMethodologyDef — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salesmethodologydef.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "Category",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Required. Methodology categorization allows each object to add one methodology per record type and category. For example, an Opportunity with the Big Deal record type can have one Sales methodology and another Scorecard methodology.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Sales — Sales",
+        "Scorecard — Scorecard"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salesmethodologydef.html#category",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "CustomPromptTemplateId",
+      "dataType": "reference",
+      "label": null,
+      "description": null,
+      "referenceTo": [
+        "GenAiPromptTemplate"
+      ],
+      "relationshipName": "CustomPromptTemplate",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salesmethodologydef.html#customprompttemplateid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Description",
+      "dataType": "string",
+      "label": null,
+      "description": "Details about the sales methodology and its purpose.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salesmethodologydef.html#description",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "DeveloperName",
+      "dataType": "string",
+      "label": null,
+      "description": "The unique name of the sales methodology. The name:\nmust be 40 characters or fewer\nmust begin with a letter\ncan contain only underscores and alphanumeric characters\ncan’t include spaces\ncan’t end with an underscore\ncan’t contain 2 consecutive underscores\nIn managed packages, this field prevents naming conflicts on package installations. With this field, a developer can change the object’s name in a managed package and the changes are reflected in a subscriber’s organization.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salesmethodologydef.html#developername",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "IsActive",
+      "dataType": "boolean",
+      "label": null,
+      "description": "Required. Indicates if the sales methodology is active (true) or not (false).\nThe default value is false.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salesmethodologydef.html#isactive",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Language",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The combined language and locale ISO code, which controls the language of the sales methodology.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salesmethodologydef.html#language",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "MasterLabel",
+      "dataType": "string",
+      "label": null,
+      "description": "The label for the sales methodology. This display value is the internal label that doesn’t get translated.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salesmethodologydef.html#masterlabel",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ObjectType",
+      "dataType": "picklist",
+      "label": null,
+      "description": "For internal use only. Required. The type of object for which the sales methodology works.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Opportunity — Opportunity",
+        "Voice — Voice"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salesmethodologydef.html#objecttype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "StandardPromptTemplate",
+      "dataType": "string",
+      "label": null,
+      "description": "The standard prompt that can generate the criteria for the sales methodology when Agentforce is enabled.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salesmethodologydef.html#standardprompttemplate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

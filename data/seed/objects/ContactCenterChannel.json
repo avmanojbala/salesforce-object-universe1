@@ -1,0 +1,238 @@
+{
+  "apiName": "ContactCenterChannel",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Represents a junction object that relates a Bring Your Own Channel for Contact Center as a Service (CCaaS) messaging channel to a CallCenter object for Bring Your Own Channel for CCaaS. This object also represents the routing details for a voicemail configuration and routing information for callback requests.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactcenterchannel.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "create()",
+        "delete()",
+        "describeSObjects()",
+        "query()",
+        "retrieve()",
+        "update()",
+        "upsert()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactcenterchannel.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "specialAccessRules",
+      "value": [
+        "To access this object, Salesforce Voice with Amazon Connect, Salesforce Voice with Partner Telephony, Salesforce Voice with Partner Telephony from Amazon Connect, or Bring Your Own Channel for Contact Center as a Service (CCaaS) must be enabled. To access this object, you must be a SysAdmin user or have ViewSetup user permissions."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactcenterchannel.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "ContactCenterChannel — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactcenterchannel.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "ChannelId",
+      "dataType": "reference",
+      "label": null,
+      "description": "For Bring Your Own Channel for CCaaS, this field represents the unique ID of the Bring Your Own Channel messaging channel (MessagingChannel) that’s associated with the contact center (CallCenterId).\nThis field is a relationship field.",
+      "referenceTo": [
+        "MessagingChannel"
+      ],
+      "relationshipName": "Channel",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "60.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactcenterchannel.html#channelid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "60.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ContactCenterId",
+      "dataType": "reference",
+      "label": null,
+      "description": "This field is a relationship field. For Bring Your Own Channel for CCaaS, this field represents the unique ID of the contact center (CallCenterId) that’s associated with the Bring Your Own Channel messaging channel (MessagingChannel).\nThis field is a relationship field.",
+      "referenceTo": [
+        "CallCenter"
+      ],
+      "relationshipName": "ContactCenter",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": "60.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactcenterchannel.html#contactcenterid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "60.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "OmniCallbackFallbackQueueId",
+      "dataType": "reference",
+      "label": null,
+      "description": "If callbacks are configured for the contact center and the contact center uses Omni-Channel Unified Routing, this field represents the unique ID of the fallback queue to use if contact request routing through an Omni-Channel flow fails. Don’t change the value in this field. Instead, configure contact request routing in Lightning Experience.\nThis field is a relationship field.",
+      "referenceTo": [
+        "Queue"
+      ],
+      "relationshipName": "OmniCallbackFallbackQueue",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "65.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactcenterchannel.html#omnicallbackfallbackqueueid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "65.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "OmniCallbackHandler",
+      "dataType": "picklist",
+      "label": null,
+      "description": "If callbacks are configured for the contact center and the contact center uses Omni-Channel Unified Routing, this field represents the unique ID of the flow or queue used to route contact requests. Don’t change the value in this field. Instead, configure contact request routing in Lightning Experience.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "65.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactcenterchannel.html#omnicallbackhandler",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "65.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "VoicemailFallbackQueueId",
+      "dataType": "reference",
+      "label": null,
+      "description": "If voicemail routing is configured for the contact center, this field represents the unique ID of the fallback queue to use if voicemail routing fails. Don’t change the value in this field. Instead, configure voicemail routing in Lightning Experience.\nThis field is a relationship field.",
+      "referenceTo": [
+        "Queue"
+      ],
+      "relationshipName": "VoicemailFallbackQueue",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "56.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactcenterchannel.html#voicemailfallbackqueueid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "56.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "VoicemailHandler",
+      "dataType": "picklist",
+      "label": null,
+      "description": "If voicemail routing is configured for the contact center, this field represents the unique ID of the flow used to route voicemails. Don’t change the value in this field. Instead, configure voicemail routing in Lightning Experience.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "56.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-contactcenterchannel.html#voicemailhandler",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "56.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

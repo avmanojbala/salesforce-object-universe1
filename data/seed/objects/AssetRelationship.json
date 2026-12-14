@@ -1,0 +1,492 @@
+{
+  "apiName": "AssetRelationship",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Represents a non-hierarchical relationship between assets due to an asset modification; for example, a replacement, upgrade, or other circumstance. In Revenue Lifecycle Management, this object represents an asset or assets grouped in a bundle or set.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-assetrelationship.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "create()",
+        "delete()",
+        "describeLayout()",
+        "describeSObjects()",
+        "getDeleted()",
+        "getUpdated()",
+        "query()",
+        "retrieve()",
+        "search()",
+        "undelete()",
+        "update()",
+        "upsert()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-assetrelationship.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "specialAccessRules",
+      "value": [
+        "Some fields are available only in Revenue Cloud. Field availability is noted in the field detail column."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-assetrelationship.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "associatedObjects",
+      "value": [
+        {
+          "name": "AssetRelationshipChangeEvent",
+          "introduced": "62.0"
+        },
+        {
+          "name": "AssetRelationshipFeed",
+          "introduced": null
+        },
+        {
+          "name": "AssetRelationshipHistory",
+          "introduced": null
+        },
+        {
+          "name": "AssetRelationshipOwnerSharingRule",
+          "introduced": "58.0"
+        },
+        {
+          "name": "AssetRelationshipShare",
+          "introduced": "58.0"
+        }
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-assetrelationship.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "AssetRelationship — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-assetrelationship.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "AssetId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The unique identifier of the new asset, which is the asset that is taking the place of the existing asset.\nThis field is a relationship field.",
+      "referenceTo": [
+        "Asset"
+      ],
+      "relationshipName": "Asset",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-assetrelationship.html#assetid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "AssetRelationshipNumber",
+      "dataType": "string",
+      "label": null,
+      "description": "An auto-generated number identifying the asset relationship.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Autonumber",
+        "Defaulted on create",
+        "Filter",
+        "idLookup",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-assetrelationship.html#assetrelationshipnumber",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "AssetRole",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Describes the position of the main asset relative to the other assets in the relationship. This field is available in orgs with Revenue Cloud.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "57.0",
+      "possibleValues": [
+        "Add-on — Add-on — The main asset is an add-on.",
+        "Bundle — Bundle — The main asset is the bundle parent.",
+        "Set — Set — The asset is the main asset in the set."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-assetrelationship.html#assetrole",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "57.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "FromDate",
+      "dataType": "datetime",
+      "label": null,
+      "description": "The date when the new asset was installed.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-assetrelationship.html#fromdate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "GroupingKey",
+      "dataType": "string",
+      "label": null,
+      "description": "Read-only field used to indicate the bundle that an asset belongs to. For example, if two assets have the same GroupingKey value, then it means that the assets are bundled together.\nThis field is available in API v.60.0 and later. This field is available in orgs with Revenue Cloud.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "idLookup",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "57.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-assetrelationship.html#groupingkey",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "57.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ProductRelatedComponentId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The product related component that’s associated with the asset relationship.\nThis field is a relationship field.\nThis field is available in API 60.0 and later in Revenue Cloud.",
+      "referenceTo": [
+        "ProductRelatedComponent"
+      ],
+      "relationshipName": "ProductRelatedComponent",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "60.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-assetrelationship.html#productrelatedcomponentid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "60.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ProductRelationshipTypeId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The unique identifier of the record that describes the relationship between the main and associated assets. This field is available in orgs with Revenue Cloud.\nThis field is a relationship field.",
+      "referenceTo": [
+        "ProductRelationshipType"
+      ],
+      "relationshipName": "ProductRelationshipType",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "57.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-assetrelationship.html#productrelationshiptypeid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "57.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RelatedAssetId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The existing asset that is being modified.\nThis field is a relationship field.",
+      "referenceTo": [
+        "Asset"
+      ],
+      "relationshipName": "RelatedAsset",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-assetrelationship.html#relatedassetid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RelatedAssetPricing",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Specifies whether the price of the related asset is included in the bundle price. in Revenue Cloud.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "59.0",
+      "possibleValues": [
+        "IncludedInBundlePrice — IncludedInBundlePrice",
+        "NotIncludedInBundlePrice — NotIncludedInBundlePrice"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-assetrelationship.html#relatedassetpricing",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "59.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RelatedAssetQtyScaleMethod",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Specifies how the quantity of the related asset changes relative to the quantity of the parent asset. in Revenue Cloud.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "59.0",
+      "possibleValues": [
+        "Constant — Constant",
+        "Proportional — Proportional"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-assetrelationship.html#relatedassetqtyscalemethod",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "59.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RelatedAssetRole",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Describes the position of the associated asset relative to other assets in the relationship. This field is available in orgs with Revenue Cloud.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "57.0",
+      "possibleValues": [
+        "Add-on — Add-on — The main asset is an add-on.",
+        "Bundle — Bundle — The main asset is the bundle parent.",
+        "Set — Set — The asset is the main asset in the set.",
+        "Simple — Simple — The asset is purchased individually and isn’t associated with variations.",
+        "Variation Parent — Variation Parent — —The main asset is the variation parent."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-assetrelationship.html#relatedassetrole",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "57.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RelationshipType",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The type of relationship between the existing asset and the new asset. This field comes with three values—Replacement, Upgrade, and Crossgrade—, but you can create more values in Setup.\nThe default value is Replacement.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Crossgrade — Crossgrade — The new asset is a crossgrade of an existing asset. For example, changing a subscription to a plan with the same service, but that runs for a longer amount of time.",
+        "Replacement — Replacement (default) — The new asset is replacing an existing asset. For example, a customer’s faulty widget that was under warranty is being replaced with a new one.",
+        "Upgrade — Upgrade — The new asset is an upgrade of an existing asset. For example, upgrading a customer’s existing subscription plan to a new plan with more services."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-assetrelationship.html#relationshiptype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ToDate",
+      "dataType": "datetime",
+      "label": null,
+      "description": "The date when the modified asset is uninstalled.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-assetrelationship.html#todate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

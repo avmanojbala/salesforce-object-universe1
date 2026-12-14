@@ -1,0 +1,630 @@
+{
+  "apiName": "ActivityMetric",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Represents activities that were added to Salesforce automatically by Einstein Activity Capture and manually by users.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "create()",
+        "describeSObjects()",
+        "query()",
+        "retrieve()",
+        "update()",
+        "upsert()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "specialAccessRules",
+      "value": [
+        "Unless otherwise noted, Einstein Activity Capture and Activity Metrics must be enabled."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "usage",
+      "value": "Use this object to see data about sales activities that were added to Salesforce manually and by Einstein Activity Capture. Activity Metric fields are derived from your activity data. For example, the Inactive Days field indicates the number of days since the most recent activity was completed. Create a trigger that notifies a user when there isn’t any activity on an account for a certain amount of time.",
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "ActivityMetric — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "BaseId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID of the record that the activities apply to.",
+      "referenceTo": [
+        "Contract",
+        "Account",
+        "Contact",
+        "Lead",
+        "Opportunity"
+      ],
+      "relationshipName": "Base",
+      "childRelationshipName": null,
+      "polymorphic": true,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "idLookup",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html#baseid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BaseType",
+      "dataType": "string",
+      "label": null,
+      "description": "The entity that corresponds to the BaseId",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html#basetype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "FirstCallDateTime",
+      "dataType": "datetime",
+      "label": null,
+      "description": "Indicates the date when the first call was made. This field is available only to Sales Engagement users. Einstein Activity Capture and Activity Metrics aren’t required.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "48.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html#firstcalldatetime",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "48.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "FirstEmailDateTime",
+      "dataType": "datetime",
+      "label": null,
+      "description": "Indicates the date when the first email was sent. This field is available only to Sales Engagement users. Einstein Activity Capture and Activity Metrics aren’t required.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "48.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html#firstemaildatetime",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "48.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "InactiveDays",
+      "dataType": "int",
+      "label": null,
+      "description": "Indicates the number of days since the most recent activity was completed. This field is derived from the Last Activity Date field.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html#inactivedays",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastActivityDateLastModDate",
+      "dataType": "datetime",
+      "label": null,
+      "description": "Indicates when the LastActivityDateTime field was last modified.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html#lastactivitydatelastmoddate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastActivityDateTime",
+      "dataType": "datetime",
+      "label": null,
+      "description": "Indicates the date when the most recent activity was completed.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html#lastactivitydatetime",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastCallDateLastModDate",
+      "dataType": "datetime",
+      "label": null,
+      "description": "Indicates when the LastCallDateTime field was last modified.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "44.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html#lastcalldatelastmoddate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "44.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastCallDateTime",
+      "dataType": "datetime",
+      "label": null,
+      "description": "Indicates the date when the most recent call was made through Sales Dialer or Inbox.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "44.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html#lastcalldatetime",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "44.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastEmailDateLastModDate",
+      "dataType": "datetime",
+      "label": null,
+      "description": "Indicates when the LastEmailDateTime field was last modified.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "44.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html#lastemaildatelastmoddate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "44.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastEmailDateTime",
+      "dataType": "datetime",
+      "label": null,
+      "description": "Indicates the date when the most recent email was sent or received.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "44.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html#lastemaildatetime",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "44.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastEmailReceivedDateLastModDate",
+      "dataType": "datetime",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html#lastemailreceiveddatelastmoddate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastEmailReceivedDateTime",
+      "dataType": "datetime",
+      "label": null,
+      "description": "Indicates the date when the most recent email was received.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html#lastemailreceiveddatetime",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastEmailSentDateLastModDate",
+      "dataType": "datetime",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html#lastemailsentdatelastmoddate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastEmailSentDateTime",
+      "dataType": "datetime",
+      "label": null,
+      "description": "Indicates the date when the most recent email was sent.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html#lastemailsentdatetime",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastEventDateLastModDate",
+      "dataType": "datetime",
+      "label": null,
+      "description": "Indicates when the LastEventDateTime field was last modified.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "44.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html#lasteventdatelastmoddate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "44.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastEventDateTime",
+      "dataType": "datetime",
+      "label": null,
+      "description": "Indicates the date when the most recent event was completed.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "44.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html#lasteventdatetime",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "44.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastTaskDateLastModDate",
+      "dataType": "datetime",
+      "label": null,
+      "description": "Indicates when the LastTaskDateTime field was last modified.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "45.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html#lasttaskdatelastmoddate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "45.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastTaskDateTime",
+      "dataType": "datetime",
+      "label": null,
+      "description": "Indicates the date when the last task was completed.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "45.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html#lasttaskdatetime",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "45.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "NextActivityDateLastModDate",
+      "dataType": "datetime",
+      "label": null,
+      "description": "Indicates when the NextActivityDateTime field was last modified.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html#nextactivitydatelastmoddate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "NextActivityDateTime",
+      "dataType": "datetime",
+      "label": null,
+      "description": "Indicates the date of the next scheduled task or event. Only open tasks in the future are included.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-activitymetric.html#nextactivitydatetime",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

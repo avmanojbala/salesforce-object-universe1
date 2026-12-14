@@ -1,0 +1,245 @@
+{
+  "apiName": "AiModelLanguage",
+  "label": null,
+  "pluralLabel": null,
+  "description": "An object that stores language related information that is generated for each AI model.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-aimodellanguage.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "describeSObjects()",
+        "getDeleted()",
+        "getUpdated()",
+        "query()",
+        "retrieve()",
+        "update()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-aimodellanguage.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "specialAccessRules",
+      "value": [
+        "For Einstein Reply Recommendations: Requires the Einstein Reply Recommendations org permissions, Einstein Reply Recommendations org pref, and Admin user or user with Einstein Reply Manager permissions."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-aimodellanguage.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "AiModelLanguage — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-aimodellanguage.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "ApplicationType",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Type of application using the AI model.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "ARTICLE_RECOMMENDATION — ARTICLE_RECOMMENDATION",
+        "EAR_FOR_CONVERSATION — EAR_FOR_CONVERSATION",
+        "EAR_FOR_VOICE — EAR_FOR_VOICE",
+        "FAQ — FAQ",
+        "REPLY_RECOMMENDATION — REPLY_RECOMMENDATION",
+        "USE_CASE_EXPLORER — USE_CASE_EXPLORER",
+        "UTTERANCE_RECOMMENDATION — UTTERANCE_RECOMMENDATION"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-aimodellanguage.html#applicationtype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ExternalAiModelId",
+      "dataType": "reference",
+      "label": null,
+      "description": "ID of the AI model used to generate predictions.\nThis field is a relationship field.",
+      "referenceTo": [
+        "ExternalAIModel"
+      ],
+      "relationshipName": "ExternalAiModel",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-aimodellanguage.html#externalaimodelid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Language",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Languages supported by this AI model.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Arabic — Arabic",
+        "Chinese-simplified — Chinese-simplified",
+        "Chinese-traditional — Chinese-traditional",
+        "Dutch — Dutch",
+        "English — English",
+        "French — French",
+        "German — German",
+        "Italian — Italian",
+        "Japanese — Japanese",
+        "Korean — Korean",
+        "Polish — Polish",
+        "Portuguese — Portuguese",
+        "Russian — Russian",
+        "Spanish — Spanish",
+        "Thai — Thai",
+        "Turkish — Turkish"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-aimodellanguage.html#language",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Name",
+      "dataType": "string",
+      "label": null,
+      "description": "AI model name.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Autonumber",
+        "Defaulted on create",
+        "Filter",
+        "idLookup",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-aimodellanguage.html#name",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ServingStatus",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Determines if the language is enabled or disabled for this AI model.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-aimodellanguage.html#servingstatus",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "TranscriptCount",
+      "dataType": "int",
+      "label": null,
+      "description": "Transcript count detected for each language.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-aimodellanguage.html#transcriptcount",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

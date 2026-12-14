@@ -1,0 +1,275 @@
+{
+  "apiName": "PackageLicense",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Represents a license for an installed managed package.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagelicense.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "describeSObjects()",
+        "query()",
+        "retrieve()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagelicense.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "specialAccessRules",
+      "value": [
+        "Customer Portal users can’t access this object."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagelicense.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "usage",
+      "value": "Use this object to determine the number of licenses allowed and in use for a managed package installed in your organization.\nThe following example demonstrates the use of the API to manage licenses for a package. The example defines an Apex class that does the following.\nRetrieves the PackageLicense record for the specified package (identified by its namespace prefix).\nDefines a function that returns a list of all users with the specified profile.\nCreates a UserPackageLicense record for each user with that profile, which has the effect of assigning a license for the package to all users with that profile.\nReturns an error message if the number of users exceeds the number of available licenses.\ngetUsersWithProfile(){\nString userQuery = 'SELECT Id FROM User WHERE ProfileId = :PROFILE_ID';\nList matchingUsers = new List();\nmatchingUsers = [SELECT Id FROM User WHERE ProfileId = :PROFILE_ID];\nreturn matchingUsers;\n}\npublic static void assignLicenseByProfile() {\n//find the PackageLicense Id\nPackageLicense pl = [SELECT Id, NamespacePrefix, AllowedLicenses, UsedLicenses,\nExpirationDate,Status FROM PackageLicense WHERE\nNamespacePrefix = :PACKAGE_NAMESPACE_PREFIX];\nSystem.assert(pl != null, 'PackageLicense cannot be null.');\nList usersToAssignLicenses = getUsersWithProfile();\nList firstUPLs = new List();\n//create a new UserPackageLicense record for each user with the specified profile\nfor (Integer i = 0; i",
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagelicense.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "PackageLicense — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagelicense.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "AllowedLicenses",
+      "dataType": "int",
+      "label": null,
+      "description": "The number of users allowed to use the package.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagelicense.html#allowedlicenses",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ExpirationDate",
+      "dataType": "datetime",
+      "label": null,
+      "description": "The date and time when the package license expires.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagelicense.html#expirationdate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "IsAvailableForIntegrations",
+      "dataType": "boolean",
+      "label": null,
+      "description": "Reserved for future use.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": "53.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagelicense.html#isavailableforintegrations",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "53.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "IsProvisioned",
+      "dataType": "boolean",
+      "label": null,
+      "description": "Reserved for internal use.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": "9.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagelicense.html#isprovisioned",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "9.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "IsTmManaged",
+      "dataType": "boolean",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": "66.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagelicense.html#istmmanaged",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "66.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "NamespacePrefix",
+      "dataType": "string",
+      "label": null,
+      "description": "The namespace prefix associated with the package.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": "31.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagelicense.html#namespaceprefix",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "31.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Status",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The status of the license. Possible values are: Active, Expired, Free, and Trial.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagelicense.html#status",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "UsedLicenses",
+      "dataType": "int",
+      "label": null,
+      "description": "The number of users who have a license to the package.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagelicense.html#usedlicenses",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

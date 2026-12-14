@@ -1,0 +1,414 @@
+{
+  "apiName": "OrderItemSummaryRelationship",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Junction object used to track how an original order summary (created before any exchanges have occurred) relates to other order summary objects in a chain of exchange orders. This object is available in API version 60.0 and later. An exchange order is an OrderSummary object whose SourceProcess property is set to Exchange. An original order summary can have an exchange order, which in turn can have yet another exchange order, and so on. The OrderSummaryRelationship object maintains this relationship between OrderSummary objects.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-orderitemsummaryrelationship.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "create()",
+        "delete()",
+        "describeLayout()",
+        "describeSObjects()",
+        "getDeleted()",
+        "getUpdated()",
+        "query()",
+        "retrieve()",
+        "undelete()",
+        "update()",
+        "upsert()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-orderitemsummaryrelationship.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "OrderItemSummaryRelationship — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-orderitemsummaryrelationship.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "AssociatedOrderItemInventory",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Controls whether the inventory of the associated order item is included in the inventory of the main order item.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "IncludedInMainInventory — IncludedInMainInventory — Included in Main Inventory",
+        "NotIncludedInMainInventory — NotIncludedInMainInventory — Not Included in Main Inventory"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-orderitemsummaryrelationship.html#associatedorderiteminventory",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "AssociatedOrderItemSumPricing",
+      "dataType": "picklist",
+      "label": null,
+      "description": "An enum that describes how the related order item summary is priced relative to the primary order item summary.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "IncludedInBundlePrice — IncludedInBundlePrice — Included in Bundle Price",
+        "NotIncludedInBundlePrice — NotIncludedInBundlePrice — Not Included in Bundle Price"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-orderitemsummaryrelationship.html#associatedorderitemsumpricing",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "AssociatedOrderItemSummaryId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The related order item summary of this order item summary relationship. For bundle relationships, this denotes the ID of the child order item summary.\nThis field is a relationship field.",
+      "referenceTo": [
+        "OrderItemSummary"
+      ],
+      "relationshipName": "AssociatedOrderItemSummary",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-orderitemsummaryrelationship.html#associatedorderitemsummaryid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "AssociatedOrderItemSummaryRole",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The role of the associated order item summary of this relationship.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "AddOnComponent — AddOnComponent — Addon Component",
+        "BundleComponent — BundleComponent — Bundle Component",
+        "ClassificationComponent — ClassificationComponent — Product Classification Component",
+        "SetComponent — SetComponent — Set Component"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-orderitemsummaryrelationship.html#associatedorderitemsummaryrole",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "AssociatedQuanScaleMethod",
+      "dataType": "picklist",
+      "label": null,
+      "description": "An enum that describes how to scale the quantity of the associated order item summary relative to the main order item summary.\nThe default value is Proportional.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Constant — Constant",
+        "Proportional — Proportional (default)"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-orderitemsummaryrelationship.html#associatedquanscalemethod",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "MainOrderItemSummaryId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The primary order item summary ID of this order item summary relationship.\nThis field is a relationship field.",
+      "referenceTo": [
+        "OrderItemSummary"
+      ],
+      "relationshipName": "MainOrderItemSummary",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-orderitemsummaryrelationship.html#mainorderitemsummaryid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "MainOrderItemSummaryRole",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The role of the primary order item summary of this relationship.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "AddOn — AddOn — Addon Parent",
+        "Bundle — Bundle — Bundle Parent",
+        "Set — Set — Set Parent"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-orderitemsummaryrelationship.html#mainorderitemsummaryrole",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "MainOrderSummaryId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID of the main order item summary.\nThis field is a relationship field.",
+      "referenceTo": [
+        "OrderSummary"
+      ],
+      "relationshipName": "MainOrderSummary",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-orderitemsummaryrelationship.html#mainordersummaryid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Name",
+      "dataType": "string",
+      "label": null,
+      "description": "The name of the relationship.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Autonumber",
+        "Defaulted on create",
+        "Filter",
+        "idLookup",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-orderitemsummaryrelationship.html#name",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "OrderItemRelationshipId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The order summary ID of the order item summary.\nThis field is a relationship field.",
+      "referenceTo": [
+        "OrderItemRelationship"
+      ],
+      "relationshipName": "OrderItemRelationship",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-orderitemsummaryrelationship.html#orderitemrelationshipid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ProductRelatedComponentId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The lookup ID from the product related component.\nThis field is a relationship field.",
+      "referenceTo": [
+        "ProductRelatedComponent"
+      ],
+      "relationshipName": "ProductRelatedComponent",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-orderitemsummaryrelationship.html#productrelatedcomponentid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ProductRelationshipTypeId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The lookup from the product relationship type.\nThis field is a relationship field.",
+      "referenceTo": [
+        "ProductRelationshipType"
+      ],
+      "relationshipName": "ProductRelationshipType",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-orderitemsummaryrelationship.html#productrelationshiptypeid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

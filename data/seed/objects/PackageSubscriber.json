@@ -1,0 +1,407 @@
+{
+  "apiName": "PackageSubscriber",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Represents an installation of a package in an org. This object contains installation information for managed or unlocked packages developed in the org you’re logged in to.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagesubscriber.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "describeSObjects()",
+        "query()",
+        "retrieve()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagesubscriber.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "specialAccessRules",
+      "value": [
+        "To initiate a push upgrade for a first-generation managed package, the Upload AppExchange Packages user permission is required.",
+        "To initiate a push upgrade for an unlocked or second-generation managed package, the Create and Update Second-Generation Packages user permission is required.",
+        "The push upgrade feature is only available to first- and second-generation managed packages that have passed AppExchange security review. To enable push upgrades for your managed package, log a support case in the Salesforce Partner Community.",
+        "For unlocked packages, push upgrades are enabled by default."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagesubscriber.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "usage",
+      "value": "Here are examples of the types of API queries you can perform.\nQueryStringGet all package subscriber orgs with a specific package IDSELECT Id, OrgKey, OrgStatus, OrgName, OrgType FROM PackageSubscriber WHERE MetadataPackageVersionId = '04t...'Get all package subscriber orgs that have an installed package created by the org you’re logged in toSELECT Id, OrgKey, OrgStatus, OrgName, OrgType FROM PackageSubscriber WHERE InstalledStatus = 'i'\nFilter PackageSubscriber Objects by Instance\nIf you have packages with many subscribers, querying PackageSubscriber objects can take a while. To improve query performance, add filters to your PackageSubscriber queries, such as an InstanceName filter. InstanceName is a field that represents the instance that the subscriber org is hosted on.\nGet the org’s package and the latest released version of the package.\n''\");\nreturn (MetadataPackage) result.getRecords()[0];\n}\n/**\n* Get the latest MetadataPackageVersion object of the given MetadataPackage\n*/\npublic MetadataPackageVersion getLatestMetadataPackageVersion(MetadataPackage metadataPackage)\nthrows ConnectionException {\n// get the latest released version of the given package\nString query = \"Select id, ReleaseState, MajorVersion, MinorVersion, PatchVersion,\nMetadataPackageId\"\n+ \" From MetadataPackageVersion\"\n+ \" Where MetadataPackageId = '%s' and ReleaseState = 'Released'\"\n+ \" Order by majorversion desc, minorversion desc, patchversion desc\";\nQueryResult result = conn.query(String.format(query, metadataPackage.getId()));\nreturn (MetadataPackageVersion) result.getRecords()[0];\n}\">\nGet eligible subscribers. The following query strings and methods are modified to allow querying for PackageSubscribers filtered by an instance.\nmpv.getPackageSubscribers() != null)\n.flatMap(mpv -> Arrays.stream(mpv.getPackageSubscribers().getRecords()))\n.map(PackageSubscriber.class::cast)\n.toArray(PackageSubscriber[]::new);\n}\">\nPut it all together. The following code sample shows how to use the previous methods to modify the workflow to perform package pushes by instance.",
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagesubscriber.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "PackageSubscriber — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagesubscriber.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "CustomUpgradeType",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The type of push upgrade customization.\nPossible values are:\nThe default value is None.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": "60.0",
+      "possibleValues": [
+        "BlockedBySubscriber — BlockedBySubscriber — Blocked By Subscriber",
+        "None — None (default)"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagesubscriber.html#customupgradetype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "60.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "HasRestrictionEnabled",
+      "dataType": "boolean",
+      "label": null,
+      "description": "Indicates whether the subscriber org has blocked push upgrades.\nThe default value is false.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": "60.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagesubscriber.html#hasrestrictionenabled",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "60.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "InstalledStatus",
+      "dataType": "picklist",
+      "label": null,
+      "description": "If the package is installed in the org, the value is i.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagesubscriber.html#installedstatus",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "InstanceName",
+      "dataType": "string",
+      "label": null,
+      "description": "The instance that hosts the subscriber org.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "38.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagesubscriber.html#instancename",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "38.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "IsCustomUpgradeAllowed",
+      "dataType": "boolean",
+      "label": null,
+      "description": "Indicates whether the package developer has allowed a subscriber to opt into customized push upgrades.\nThe default value is false.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": "60.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagesubscriber.html#iscustomupgradeallowed",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "60.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "MetadataPackageId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The package ID. Package Ids have a prefix of 033.",
+      "referenceTo": [
+        "MetadataPackage"
+      ],
+      "relationshipName": "MetadataPackage",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "49.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagesubscriber.html#metadatapackageid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "49.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "MetadataPackageVersionId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The 18-character package version ID starting with 04t.",
+      "referenceTo": [
+        "MetadataPackageVersion"
+      ],
+      "relationshipName": "MetadataPackageVersion",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagesubscriber.html#metadatapackageversionid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "OrgKey",
+      "dataType": "string",
+      "label": null,
+      "description": "The 15-character ID that represents the Salesforce org.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagesubscriber.html#orgkey",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "OrgName",
+      "dataType": "string",
+      "label": null,
+      "description": "The name of the org where the package is installed.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagesubscriber.html#orgname",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "OrgStatus",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Orgs with an OrgStatus of Inactive can’t receive push upgrades.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Active — Active",
+        "Demo — Demo",
+        "Free — Free",
+        "Inactive — Inactive",
+        "Trial — Trial"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagesubscriber.html#orgstatus",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "OrgType",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Valid values are: Production Sandbox",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Production — Production",
+        "Sandbox — Sandbox"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagesubscriber.html#orgtype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ParentOrg",
+      "dataType": "string",
+      "label": null,
+      "description": "The production org from which a sandbox was created.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "45.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-packagesubscriber.html#parentorg",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "45.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

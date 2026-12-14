@@ -1,0 +1,296 @@
+{
+  "apiName": "PermissionSetAssignment",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Represents a user’s assignment to a permission set or permission set group.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-permissionsetassignment.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "create()",
+        "delete()",
+        "describeSObjects()",
+        "query()",
+        "retrieve()",
+        "update()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-permissionsetassignment.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "specialAccessRules",
+      "value": [
+        "As of Summer ’20 and later, only users who have one of these permissions can access this object: View Setup and Configuration Assign Permission Sets Manage User"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-permissionsetassignment.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "usage",
+      "value": "Finding Permission Set Assignments: Use the PermissionSetAssignment object to query permission set assignments to find out which permission sets are assigned to which users. Because each user can be assigned to many permission sets and each permission set can be assigned to many users, each PermissionSetAssignment ID represents the association of a single user and single permission set.\nFor example, to search for all permission sets assigned to a particular user:\nTo search for all users assigned to a particular permission set:\nYou can also create a new permission set assignment, or use delete to remove a permission set that’s assigned to a user. To update an assignment, delete an existing assignment and insert a new one.\nUser Licenses: When assigning a permission set, if the PermissionSet has a UserLicenseId, its UserLicenseId and the Profile UserLicenseId must match. To determine a user’s license assignment, query the user’s profile and then query the profile’s license.\nFor example, to find a user’s profile ID:\nTo find a permission set’s UserLicenseId:\nIf the IDs match, the assignment succeeds.\nTo find all the permission sets with no license that are assigned to any user:\nRevoked Assignments from User Access Policies: After you revoke a permission set or permission set group assignment via a user access policy, the IsRevoked field is updated to true. The PermissionSetAssignment record isn’t deleted. If the permission set or permission set group is assigned to the user again, the IsRevoked field is then updated to false.\nTo find permission set or permission set group assignments that were revoked:",
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-permissionsetassignment.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "PermissionSetAssignment — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-permissionsetassignment.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "AssigneeId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID of the user that is assigned the permission set indicated in PermissionSetId or the permission set group indicated in PermissionSetGroupId.\nThis is a relationship field.",
+      "referenceTo": [
+        "User"
+      ],
+      "relationshipName": "Assignee",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-permissionsetassignment.html#assigneeid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ExpirationDate",
+      "dataType": "datetime",
+      "label": null,
+      "description": "The date that the assignment of the permission set or permission set group expires for the specified user.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "52.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-permissionsetassignment.html#expirationdate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "52.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "IsActive",
+      "dataType": "boolean",
+      "label": null,
+      "description": "Indicates whether the assignment is active (true) or not (false). Defaults to false.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": "52.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-permissionsetassignment.html#isactive",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "52.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "IsRevoked",
+      "dataType": "boolean",
+      "label": null,
+      "description": "Indicates whether the assignment was revoked (true) or not (false). Defaults to false. This field is available only if user access policies are enabled.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "57.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-permissionsetassignment.html#isrevoked",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "57.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastCreatedByChangeId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID of the user access change record related to this permission set or permission set group assignment. This field is available only if user access policies are enabled.\nThis field is a relationship field.",
+      "referenceTo": [
+        "UserAccessChange"
+      ],
+      "relationshipName": "LastCreatedByChange",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "57.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-permissionsetassignment.html#lastcreatedbychangeid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "57.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastDeletedByChangeId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID of the user access change record related to this permission set or permission set group assignment being revoked. This field is available only if user access policies are enabled.\nThis field is a relationship field.",
+      "referenceTo": [
+        "UserAccessChange"
+      ],
+      "relationshipName": "LastDeletedByChange",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "57.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-permissionsetassignment.html#lastdeletedbychangeid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "57.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "PermissionSetGroupId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID of the permission set group assigned to the user specified in AssigneeId.\nThis is a relationship field.",
+      "referenceTo": [
+        "PermissionSetGroup"
+      ],
+      "relationshipName": "PermissionSetGroup",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "41.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-permissionsetassignment.html#permissionsetgroupid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "41.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "PermissionSetId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID of the permission set assigned to the user specified in AssigneeId.\nThis is a relationship field.",
+      "referenceTo": [
+        "PermissionSet"
+      ],
+      "relationshipName": "PermissionSet",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-permissionsetassignment.html#permissionsetid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

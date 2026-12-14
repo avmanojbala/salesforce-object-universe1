@@ -1,0 +1,291 @@
+{
+  "apiName": "BroadcastCommunication",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Represents a broadcast communication related to an incident.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommunication.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "create()",
+        "delete()",
+        "describeLayout()",
+        "describeSObjects()",
+        "getDeleted()",
+        "getUpdated()",
+        "query()",
+        "retrieve()",
+        "search()",
+        "undelete()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommunication.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "specialAccessRules",
+      "value": [
+        "To access this object with Service Cloud, enable Incident Management in setup and set up Broadcast Communications."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommunication.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "associatedObjects",
+      "value": [
+        {
+          "name": "BroadcastCommunicationChangeEvent",
+          "introduced": null
+        },
+        {
+          "name": "BroadcastCommunicationFeed",
+          "introduced": null
+        },
+        {
+          "name": "BroadcastCommunicationHistory",
+          "introduced": null
+        },
+        {
+          "name": "BroadcastCommunicationOwnerSharingRule",
+          "introduced": null
+        },
+        {
+          "name": "BroadcastCommunicationShare",
+          "introduced": null
+        }
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommunication.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "BroadcastCommunication — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommunication.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "Body",
+      "dataType": "textarea",
+      "label": null,
+      "description": "If BroadcastType is Alert, this field contains the alert message.\nIf BroadcastType is Email, this field contains the email body text.\nIf BroadcastType is ExperienceSiteBanner, this field is empty.\nIf BroadcastType is Slack, this field contains the Slack message.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Nillable"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommunication.html#body",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BroadcastCommunicationNumber",
+      "dataType": "string",
+      "label": null,
+      "description": "Auto-generated number for every BroadcastCommunication record.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Autonumber",
+        "Defaulted on create",
+        "Filter",
+        "idLookup",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommunication.html#broadcastcommunicationnumber",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BroadcastType",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Medium used to distribute the message.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Alert — Alert",
+        "Email — Email",
+        "ExperienceSiteBanner — ExperienceSiteBanner",
+        "Slack — Slack"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommunication.html#broadcasttype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "CustomNotificationTypeId",
+      "dataType": "reference",
+      "label": null,
+      "description": "ID of the custom notification template used to frame the Slack message. Only applies if BroadcastType is Slack.\nThis field is a relationship field.",
+      "referenceTo": [
+        "CustomNotificationType"
+      ],
+      "relationshipName": "CustomNotificationType",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "58.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommunication.html#customnotificationtypeid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "58.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "IsAiGenerated",
+      "dataType": "boolean",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": "68.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommunication.html#isaigenerated",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "68.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RelatedRecordId",
+      "dataType": "reference",
+      "label": null,
+      "description": "ID of the incident associated with the broadcast communication.\nThis field is a relationship field.",
+      "referenceTo": [
+        "ChangeRequest",
+        "Incident"
+      ],
+      "relationshipName": "RelatedRecord",
+      "childRelationshipName": null,
+      "polymorphic": true,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommunication.html#relatedrecordid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Subject",
+      "dataType": "textarea",
+      "label": null,
+      "description": "If BroadcastType is Alert, this field is the alert message in the format “Incident Alert | | .”\nIf BroadcastType is Email, this field is the subject of the email sent.\nIf BroadcastType is ExperienceSiteBanner, this field is empty.\nIf BroadcastType is Slack, this field is in the format “Incident Alert | .”",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Nillable"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommunication.html#subject",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

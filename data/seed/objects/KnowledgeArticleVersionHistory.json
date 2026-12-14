@@ -1,0 +1,390 @@
+{
+  "apiName": "KnowledgeArticleVersionHistory",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Enables read-only access to the full history of an article.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-knowledgearticleversionhistory.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "describeSObjects()",
+        "getDeleted()",
+        "getUpdated()",
+        "query()",
+        "retrieve()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-knowledgearticleversionhistory.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "specialAccessRules",
+      "value": [
+        "Knowledge must be enabled in your org. This object respects field, entity, and record-level security. You must have at least “Read” permission on the article type or the field to access its history. For data category security, Salesforce determines access based on the categorization of the online version of an article. If there’s no online version, then security is applied based on the archived version, followed by the security of the draft version."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-knowledgearticleversionhistory.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "usage",
+      "value": "Use this object to query events in the history of an article. For example, you can retrieve the number of edits a particular user has made to an article, how many times the article has been published, and so on.",
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-knowledgearticleversionhistory.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "KnowledgeArticleVersionHistory — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-knowledgearticleversionhistory.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "DataType",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The type of data that is tracked in the history table.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": "50.0",
+      "possibleValues": [
+        "Address — Address",
+        "AnyType — AnyType",
+        "AutoNumber — AutoNumber",
+        "Base64 — Base64",
+        "BitVector — BitVector",
+        "Boolean — Boolean",
+        "Content — Content",
+        "Currency — Currency",
+        "DataCategoryGroupReference — DataCategoryGroupReference",
+        "DateOnly — DateOnly",
+        "DateTime — DateTime",
+        "Division — Division",
+        "Double — Double",
+        "DynamicEnum — DynamicEnum",
+        "Email — Email",
+        "EncryptedBase64 — EncryptedBase64",
+        "EncryptedText — EncryptedText",
+        "EntityId — EntityId",
+        "EnumOrId — EnumOrId",
+        "ExternalId — ExternalId",
+        "Fax — Fax",
+        "File — File",
+        "HtmlMultiLineText — HtmlMultiLineText",
+        "HtmlStringPlusClob — HtmlStringPlusClob",
+        "InetAddress — InetAddress",
+        "Json — Json",
+        "Location — Location",
+        "MultiEnum — MultiEnum",
+        "MultiLineText — MultiLineText",
+        "Percent — Percent",
+        "PersonName — PersonName",
+        "Phone — Phone",
+        "Raw — Raw",
+        "RecordType — RecordType",
+        "SfdcEncryptedText — SfdcEncryptedText",
+        "SimpleNamespace — SimpleNamespace",
+        "StringPlusClob — StringPlusClob",
+        "Switchable_PersonName — Switchable_PersonName",
+        "Text — Text",
+        "TimeOnly — TimeOnly",
+        "Url — Url",
+        "YearQuarter — YearQuarter"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-knowledgearticleversionhistory.html#datatype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "50.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "EventType",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The type of event that is tracked in the history table.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "KavArchived — Archived",
+        "created — Created.",
+        "fieldChanged — Field Changed",
+        "KavPublished — Published",
+        "KavPublishedNew — Published as new version",
+        "locked — Record locked.",
+        "unlocked — Record unlocked.",
+        "KavRestored — Restored",
+        "KavRevised — Revised",
+        "KavTransCompleted — Translation Completed",
+        "KavTransRevised — Translation Revised",
+        "KavUnpublished — Unpublished"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-knowledgearticleversionhistory.html#eventtype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "FieldName",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Name of the tracked field.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-knowledgearticleversionhistory.html#fieldname",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Language",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The language that the article is written in, such as French or Chinese (Traditional). Querying or searching articles in SOSL requires that you specify the Language field in the WHERE clause. The language must be the same for all article types.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "en_US — English",
+        "fr — French"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-knowledgearticleversionhistory.html#language",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "NewValue",
+      "dataType": "anyType",
+      "label": null,
+      "description": "The new value of the field that was changed.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-knowledgearticleversionhistory.html#newvalue",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "OldValue",
+      "dataType": "anyType",
+      "label": null,
+      "description": "The most recent value of the field before it was changed.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-knowledgearticleversionhistory.html#oldvalue",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ParentId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID of the article.",
+      "referenceTo": null,
+      "relationshipName": "Parent",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-knowledgearticleversionhistory.html#parentid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ParentSobjectType",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The type of object that contains the field.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "article — article"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-knowledgearticleversionhistory.html#parentsobjecttype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "VersionId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID assigned to a version of the article.\nThis is a polymorphic relationship field.",
+      "referenceTo": null,
+      "relationshipName": "Version",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-knowledgearticleversionhistory.html#versionid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "VersionNumber",
+      "dataType": "int",
+      "label": null,
+      "description": "The number assigned to a version of an article.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": "24.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-knowledgearticleversionhistory.html#versionnumber",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "24.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

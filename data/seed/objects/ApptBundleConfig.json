@@ -1,0 +1,455 @@
+{
+  "apiName": "ApptBundleConfig",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Represents the general parameters that define the behavior of the bundle.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-apptbundleconfig.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "create()",
+        "delete()",
+        "describeLayout()",
+        "describeSObjects()",
+        "getDeleted()",
+        "getUpdated()",
+        "query()",
+        "retrieve()",
+        "search()",
+        "undelete()",
+        "update()",
+        "upsert()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-apptbundleconfig.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "specialAccessRules",
+      "value": [
+        "Field Service must be enabled. Bundling must be enabled in the Field Service Settings. The Field Service Admin, Field Service Bundle for Dispatcher, and Field Service Integration permission sets must be enabled."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-apptbundleconfig.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "associatedObjects",
+      "value": [
+        {
+          "name": "ApptBundleConfigHistory",
+          "introduced": null
+        },
+        {
+          "name": "ApptBundleConfigFeed",
+          "introduced": null
+        }
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-apptbundleconfig.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "ApptBundleConfig — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-apptbundleconfig.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "AddToBundleStatuses",
+      "dataType": "multipicklist",
+      "label": null,
+      "description": "The statuses of service appointment that are allowed to be bundled.\nThe default value is None.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Nillable",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Accepted — Accepted",
+        "Canceled — Canceled",
+        "Cannot Complete — Cannot Complete",
+        "Completed — Completed",
+        "Dispatched — Dispatched",
+        "In Progress — In Progress",
+        "None — None",
+        "Rejected — Rejected",
+        "Scheduled — Scheduled"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-apptbundleconfig.html#addtobundlestatuses",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BundleStatusesToPropagate",
+      "dataType": "multipicklist",
+      "label": null,
+      "description": "The bundle statuses that when updated are inherited by the bundle members.\nThe default value is None.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Nillable",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Accepted — Accepted",
+        "Canceled — Canceled",
+        "Cannot Complete — Cannot Complete",
+        "Completed — Completed",
+        "Dispatched — Dispatched",
+        "In Progress — In Progress",
+        "None — None",
+        "Rejected — Rejected",
+        "Scheduled — Scheduled"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-apptbundleconfig.html#bundlestatusestopropagate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "CriteriaForAutoUnbundlingId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The criteria that causes a bundle service appointment to be unbundled.\nThis is a relationship field.",
+      "referenceTo": [
+        "RecordsetFilterCriteria"
+      ],
+      "relationshipName": "CriteriaForAutoUnbundling",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-apptbundleconfig.html#criteriaforautounbundlingid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "DoesAddTravelTime",
+      "dataType": "boolean",
+      "label": null,
+      "description": "If the bundle members aren’t in the same location, add travel time between them to the bundle’s duration according to their sort order. The default value is false.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "57.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-apptbundleconfig.html#doesaddtraveltime",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "57.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "DoesDeleteEmptyBundles",
+      "dataType": "boolean",
+      "label": null,
+      "description": "If the bundle has no remaining bundle members, the bundle is deleted.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "63.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-apptbundleconfig.html#doesdeleteemptybundles",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "63.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "EmptyBundleStatus",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The status from the Canceled category that a bundle service appointment changes to if it has no remaining bundle members, but still appears in the appointment list.\nPossible values are determined by the org’s statuses.\nThe default value is None.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "63.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-apptbundleconfig.html#emptybundlestatus",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "63.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "MemberStatusesNotToPropagate",
+      "dataType": "multipicklist",
+      "label": null,
+      "description": "The bundle member statuses that aren’t overridden when the bundle’s status is updated.\nThe default value is None.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Nillable",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Accepted — Accepted",
+        "Canceled — Canceled",
+        "Cannot Complete — Cannot Complete",
+        "Completed — Completed",
+        "Dispatched — Dispatched",
+        "In Progress — In Progress",
+        "None — None",
+        "Rejected — Rejected",
+        "Scheduled — Scheduled"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-apptbundleconfig.html#memberstatusesnottopropagate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Name",
+      "dataType": "string",
+      "label": null,
+      "description": "The name of the Appointment Bundle Config.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "idLookup",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-apptbundleconfig.html#name",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RemoveFromBundleStatuses",
+      "dataType": "multipicklist",
+      "label": null,
+      "description": "The statuses of service appointments that are allowed to be removed from a bundle.\nThe default value is None.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Nillable",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Accepted — Accepted",
+        "Canceled — Canceled",
+        "Cannot Complete — Cannot Complete",
+        "Completed — Completed",
+        "Dispatched — Dispatched",
+        "In Progress — In Progress",
+        "None — None",
+        "Rejected — Rejected",
+        "Scheduled — Scheduled"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-apptbundleconfig.html#removefrombundlestatuses",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "StatusOnRemovalFromBundle",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The status that a service appointment is given when it’s removed from a bundle.\nThe default value is None.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Accepted — Accepted",
+        "Canceled — Canceled",
+        "Cannot Complete — Cannot Complete",
+        "Completed — Completed",
+        "Dispatched — Dispatched",
+        "In Progress — In Progress",
+        "None — None",
+        "Rejected — Rejected",
+        "Scheduled — Scheduled"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-apptbundleconfig.html#statusonremovalfrombundle",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "StatusesNotToUpdateOnUnbundle",
+      "dataType": "multipicklist",
+      "label": null,
+      "description": "The statuses that aren’t updated when a bundle is unbundled.\nThe default value is None.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Nillable",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Accepted — Accepted",
+        "Canceled — Canceled",
+        "Cannot Complete — Cannot Complete",
+        "Completed — Completed",
+        "Dispatched — Dispatched",
+        "In Progress — In Progress",
+        "None — None",
+        "Rejected — Rejected",
+        "Scheduled — Scheduled"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-apptbundleconfig.html#statusesnottoupdateonunbundle",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

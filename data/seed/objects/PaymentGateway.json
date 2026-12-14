@@ -1,0 +1,517 @@
+{
+  "apiName": "PaymentGateway",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Platform object that represents the connection to an external payment gateway.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-paymentgateway.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "create()",
+        "delete()",
+        "describeLayout()",
+        "describeSObjects()",
+        "getDeleted()",
+        "getUpdated()",
+        "query()",
+        "retrieve()",
+        "undelete()",
+        "update()",
+        "upsert()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-paymentgateway.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "specialAccessRules",
+      "value": [
+        "To access Salesforce Payments objects with the API, your org must have one or more of these licenses: Salesforce Payments, Salesforce Order Management, B2B Commerce, or D2C Commerce. Salesforce Payments objects are available only in Lightning Experience."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-paymentgateway.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "PaymentGateway — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-paymentgateway.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "Comments",
+      "dataType": "textarea",
+      "label": null,
+      "description": "Admin-provided details about a record. Maximum of 1000 characters.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-paymentgateway.html#comments",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "DefaultTapToPayLocation",
+      "dataType": "string",
+      "label": null,
+      "description": "Stores the locationId of the location record created at Stripe. The Field Service app uses the location to process where tap-to-pay transactions are made.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "62.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-paymentgateway.html#defaulttaptopaylocation",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "62.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ExternalReference",
+      "dataType": "string",
+      "label": null,
+      "description": "Identifier of an external payment gateway. This field is unique within your organization.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "idLookup",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-paymentgateway.html#externalreference",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "GatewayMode",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The operational mode of the payment gateway. This field determines the payment gateway’s ability to accept payments. For production orgs, the gateway must be in Live mode.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "58.0",
+      "possibleValues": [
+        "Connected — Connected — Payment gateway is active but it can’t accept payments. This option is only valid in production orgs.",
+        "Disabled — Disabled",
+        "Test — Test — Payment gateway is active but not able to accept payments. This option is only valid in sandbox orgs, and the account can accept only test transactions.",
+        "Live — Live — Payment gateway is active and can accept payments. This option is only valid in production orgs."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-paymentgateway.html#gatewaymode",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "58.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastReferencedDate",
+      "dataType": "dateTime",
+      "label": null,
+      "description": "The timestamp for when the current user last viewed a record related to this record.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-paymentgateway.html#lastreferenceddate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastViewedDate",
+      "dataType": "dateTime",
+      "label": null,
+      "description": "The timestamp for when the current user last viewed this record. If this value is null, it’s possible this record is only referenced (LastReferencedDate) but not viewed.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-paymentgateway.html#lastvieweddate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "MerchantAccountId",
+      "dataType": "reference",
+      "label": null,
+      "description": "ID of the merchant account used by the payment gateway. This merchant account links to a merchant account at a payment processor.\nThis field is a relationship field.",
+      "referenceTo": [
+        "MerchantAccount"
+      ],
+      "relationshipName": "MerchantAccount",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "55.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-paymentgateway.html#merchantaccountid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "55.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "MerchantCredentialId",
+      "dataType": "reference",
+      "label": null,
+      "description": "ID of the merchant credential setup entity to reference merchant information.\nThis field is a relationship field.",
+      "referenceTo": [
+        "NamedCredential"
+      ],
+      "relationshipName": "MerchantCredential",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-paymentgateway.html#merchantcredentialid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "PaymentGatewayName",
+      "dataType": "string",
+      "label": null,
+      "description": "Admin-defined name for the payment gateway.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "idLookup",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-paymentgateway.html#paymentgatewayname",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "PaymentProcessor",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Name of payment gateway provider.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "58.0",
+      "possibleValues": [
+        "Stripe — Stripe",
+        "Paypal — Paypal",
+        "Adyen — Adyen",
+        "Braintree — Braintree",
+        "Cybersource — Cybersource"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-paymentgateway.html#paymentprocessor",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "58.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "PaymentStatus",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The payment gateway is active and can accept payments.\nThe default value is Disabled.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "58.0",
+      "possibleValues": [
+        "Enabled — Enabled",
+        "Disabled — Disabled (default)"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-paymentgateway.html#paymentstatus",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "58.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "PayoutStatus",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Money can be moved from the payment provider account to the merchant bank account linked to it.\nThe default value is Disabled.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "58.0",
+      "possibleValues": [
+        "Enabled — Enabled",
+        "Disabled — Disabled (default)"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-paymentgateway.html#payoutstatus",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "58.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "PaymentGatewayProviderId",
+      "dataType": "reference",
+      "label": null,
+      "description": "ID of the payment gateway that handles transactions between the merchant account and the payment processor.\nThis field is a relationship field.",
+      "referenceTo": [
+        "PaymentGatewayProvider"
+      ],
+      "relationshipName": "PaymentGatewayProvider",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-paymentgateway.html#paymentgatewayproviderid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ProviderAccount",
+      "dataType": "string",
+      "label": null,
+      "description": "Account ID assigned by the payment provider that identifies the linked Salesforce Payments account.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "58.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-paymentgateway.html#provideraccount",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "58.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Status",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Defines whether Salesforce Payments can use this payment gateway for calls to the external payment gateway. Inactive payment gateways can’t be used.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Active — Active — the merchant account can accept payments.",
+        "Inactive — Inactive",
+        "Restricted — Restricted — merchant account functionality is limited. This state is only applicable if PaymentStatus, PayoutStatus, or both are disabled.",
+        "RestrictedSoon — Restricted Soon — PaymentStatus and PayoutStatus are enabled, but the payment provider requires more information. If the merchant doesn’t provide the information in a specific time period, then the merchant account becomes restricted.",
+        "Pending — Pending — The merchant account exists but it can’t accept payments. This option maintains backward compatibility for accounts that were created with API version 55.0 and earlier. Pending is no longer in use for API version 57.0 and higher.",
+        "Enabled — Enabled — PaymentStatus and PayoutStatus are enabled, but the payment provider can require more information later. If the merchant doesn’t provide the information then the account can become restricted. The time limit that the merchant has to provide the information is longer than the RestrictedSoon state.",
+        "Complete — Complete — PaymentStatus and DepositStatus are enabled and the account provided all the required information.",
+        "Rejected — Rejected — The payment provider has rejected the merchant account with an explanation."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-paymentgateway.html#status",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "apiName": "BroadcastCommAudience",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Represents the audience that the broadcast communication is sent to.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommaudience.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "create()",
+        "delete()",
+        "describeLayout()",
+        "describeSObjects()",
+        "getDeleted()",
+        "getUpdated()",
+        "query()",
+        "retrieve()",
+        "search()",
+        "undelete()",
+        "update()",
+        "upsert()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommaudience.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "specialAccessRules",
+      "value": [
+        "To access this object with Service Cloud, enable Incident Management in Setup and set up Broadcast Communications."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommaudience.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "associatedObjects",
+      "value": [
+        {
+          "name": "BroadcastCommAudienceChangeEvent",
+          "introduced": null
+        },
+        {
+          "name": "BroadcastCommAudienceFeed",
+          "introduced": null
+        },
+        {
+          "name": "BroadcastCommAudienceHistory",
+          "introduced": null
+        },
+        {
+          "name": "BroadcastCommAudienceOwnerSharingRule",
+          "introduced": null
+        },
+        {
+          "name": "BroadcastCommAudienceShare",
+          "introduced": null
+        }
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommaudience.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "BroadcastCommAudience — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommaudience.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "AudienceId",
+      "dataType": "reference",
+      "label": null,
+      "description": "ID of the broadcast communication audience.\nIf BroadcastType is Alert, this value is the ID of the Group record where the message is sent to.\nIf BroadcastType is Email, this value is the ID of the ListEmail record where the email is sent to.\nIf BroadcastType is ExperienceSiteBanner, this value is the ID of the Network record where the banner is displayed at.\nIf BroadcastType is Slack, this value is the ID of the CollaborationRoom record where the message is sent to.\nThis field is a polymorphic relationship field.",
+      "referenceTo": [
+        "CollaborationRoom",
+        "Group",
+        "ListEmail",
+        "Network",
+        "User"
+      ],
+      "relationshipName": "Audience",
+      "childRelationshipName": null,
+      "polymorphic": true,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommaudience.html#audienceid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BroadcastCommAudienceNumber",
+      "dataType": "string",
+      "label": null,
+      "description": "Auto-generated number for the BroadcastCommAudience record.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Autonumber",
+        "Defaulted on create",
+        "Filter",
+        "idLookup",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommaudience.html#broadcastcommaudiencenumber",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BroadcastCommunicationId",
+      "dataType": "reference",
+      "label": null,
+      "description": "ID of the broadcast communication record.\nThis field is a relationship field.",
+      "referenceTo": [
+        "BroadcastCommunication"
+      ],
+      "relationshipName": "BroadcastCommunication",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommaudience.html#broadcastcommunicationid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BroadcastFailureReason",
+      "dataType": "string",
+      "label": null,
+      "description": "The reason the broadcast communication failed to send.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "59.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommaudience.html#broadcastfailurereason",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "59.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BroadcastType",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Medium used to distribute the message.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Alert — Alert",
+        "Email — Email",
+        "ExperienceSiteBanner — ExperienceSiteBanner",
+        "Slack — Slack"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommaudience.html#broadcasttype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "MessageTimeStamp",
+      "dataType": "string",
+      "label": null,
+      "description": "If BroacastType is Slack, this value is the timestamp when the broadcast Slack message was sent.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "59.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommaudience.html#messagetimestamp",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "59.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "SiteBannerText",
+      "dataType": "textarea",
+      "label": null,
+      "description": "If BroadcastType is ExperienceSiteBanner, this field contains the banner text displayed on the associated site.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Nillable"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommaudience.html#sitebannertext",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "SiteBannerVisibility",
+      "dataType": "picklist",
+      "label": null,
+      "description": "If BroadcastType is ExperienceSiteBanner, this field contains information about who can view the banner.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "AuthenticatedUsers — AuthenticatedUsers",
+        "GuestUsers — GuestUsers"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommaudience.html#sitebannervisibility",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Status",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The status of the broadcast communication.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Active — Active — The site banner is visible on the site. Only applies if BroadcastType is ExperienceSiteBanner.",
+        "Deleted — Deleted — The message is successfully deleted and isn’t visible anymore. Only applies if BroadcastType is Slack.",
+        "DeleteFailed — DeleteFailed — The message failed to delete but is still visible. Only applies if BroadcastType is Slack.",
+        "Failed — Failed — The message failed to send. Applies to any BroadcastType.",
+        "Inactive — Inactive — The site banner isn’t visible on the site. Only applies if BroadcastType is ExperienceSiteBanner.",
+        "Sent — Sent — The message is sent successfully. Only applies if the BroadcastType is Email or Slack.",
+        "Updated — Updated — The message is successfully edited. Only applies if the BroadcastType is Slack.",
+        "UpdateFailed — UpdateFailed — The message failed to edit and the update isn’t visible. Only applies if the BroadcastType is Slack."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-broadcastcommaudience.html#status",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

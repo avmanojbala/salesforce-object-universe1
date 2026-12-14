@@ -1,0 +1,214 @@
+{
+  "apiName": "SessionPermSetActivation",
+  "label": null,
+  "pluralLabel": null,
+  "description": "The SessionPermSetActivation object represents a permission set assignment activated during an individual user session. When a SessionPermSetActivation object is inserted into a permission set, an activation event fires, allowing the permission settings to apply to the user’s specific session.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-sessionpermsetactivation.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "create()",
+        "delete()",
+        "describeLayout()",
+        "describeSObjects()",
+        "query()",
+        "retrieve()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-sessionpermsetactivation.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "specialAccessRules",
+      "value": [
+        "As of Summer ’20 and later, only users who have one of these permissions can access this object: View Setup and Configuration Manage Session Permission Set Activations"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-sessionpermsetactivation.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "usage",
+      "value": "Use SessionPermSetActivation to create a permission set available only for a specified session’s duration. For example, create permission sets that provide access to specific applications only during authenticated sessions.\nIn the following Apex example, an identified session is activated after session information is submitted via a button. Successful activation results in a confirmation message displayed to the user.\nsessionManagement = Auth.SessionManagement.getCurrentSession();\nString parentSessionId = sessionManagement.get('ParentId');\nString currentSessionId = sessionManagement.get('SessionId');\nsessionId = parentSessionId != null ? parentSessionId : currentSessionId;\n}\npublic PageReference activate() {\n// activate the permission set\nSessionPermSetActivation activation = new SessionPermSetActivation();\nactivation.AuthSessionId = sessionId;\nactivation.PermissionSetId = sessionPermSetId;\nactivation.Description = 'created by SessionPermSetActivationController';\ninsert activation;\nreturn null;\n}\npublic boolean getActivated() {\nInteger alreadyActivated = [SELECT count()\nFROM SessionPermSetActivation\nWHERE AuthSessionId = :sessionId\nAnd PermissionSetId = :sessionPermSetId LIMIT 1];\nreturn alreadyActivated > 0;\n}\n}\nActivate Session Permission Set\nSession Permission Set is already active.\n\">\nTo deactivate a session-based permission set for the current session, delete the matching SessionPermSetActivation record. Removing that record ends the activation for that permission set in that session. In this example, a deactivate() method is added to the class from the previous example.\nactivations = [\nSELECT Id\nFROM SessionPermSetActivation\nWHERE AuthSessionId = :sessionId\nAND PermissionSetId = :sessionPermSetId\n];\nif (!activations.isEmpty()) {\ndelete activations;\n}\nreturn null;\n}\">",
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-sessionpermsetactivation.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "SessionPermSetActivation — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-sessionpermsetactivation.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "AuthSessionId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The session ID related to this permission set assignment for its duration.\nThis is a relationship field.",
+      "referenceTo": [
+        "AuthSession"
+      ],
+      "relationshipName": "AuthSession",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-sessionpermsetactivation.html#authsessionid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Description",
+      "dataType": "textarea",
+      "label": null,
+      "description": "The session details, such as device used and browser.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-sessionpermsetactivation.html#description",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "PermissionSetGroupId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The permission set group ID related to this permission set group assignment and user for its duration.\nThis is a relationship field.",
+      "referenceTo": [
+        "PermissionSetGroup"
+      ],
+      "relationshipName": "PermissionSetGroup",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "53.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-sessionpermsetactivation.html#permissionsetgroupid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "53.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "PermissionSetId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The permission set ID related to this permission set assignment and user for its duration.\nThis is a relationship field.",
+      "referenceTo": [
+        "PermissionSet"
+      ],
+      "relationshipName": "PermissionSet",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-sessionpermsetactivation.html#permissionsetid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "UserId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The user ID of the user to whom this permission set assignment applies for its duration.\nThis is a relationship field.",
+      "referenceTo": [
+        "User"
+      ],
+      "relationshipName": "User",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-sessionpermsetactivation.html#userid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

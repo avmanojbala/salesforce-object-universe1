@@ -1,0 +1,199 @@
+{
+  "apiName": "LeadShare",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Represents a sharing entry on a Lead.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-leadshare.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "create()",
+        "delete()",
+        "describeSObjects()",
+        "query()",
+        "retrieve()",
+        "update()",
+        "upsert()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-leadshare.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "specialAccessRules",
+      "value": [
+        "As of Summer ’20 and later, only users with access to the Lead object can access this object."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-leadshare.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "usage",
+      "value": "This object allows you to determine which users and groups can view or edit leads owned by other users.\nIf you attempt to create a record that matches an existing record, the existing record is returned.",
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-leadshare.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "LeadShare — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-leadshare.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "LeadAccessLevel",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Level of access that the User or Group has to the Lead.\nThis field must be set to an access level that is higher than the organization’s default access level for leads.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Read — Read",
+        "Edit — Edit",
+        "All — All"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-leadshare.html#leadaccesslevel",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LeadId",
+      "dataType": "reference",
+      "label": null,
+      "description": "ID of the Lead associated with this sharing entry. This field can’t be updated.\nThis is a relationship field.",
+      "referenceTo": [
+        "Lead"
+      ],
+      "relationshipName": "Lead",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-leadshare.html#leadid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RowCause",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Reason that this sharing entry exists. If no value is specified, the field defaults to Manual. All RowCause values except Manual and custom values are read-only. After the sharing entry is created, this field can’t be edited.\nValues include:",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Manual — Manual — The User or Group has access because a user with “All” access manually shared the Lead with them.",
+        "Owner — Owner — The User is the owner of the Lead.",
+        "Rule — Rule — The User or Group has access via a Lead sharing rule.",
+        "GuestRule — GuestRule — The User or Group has access via a Lead guest user sharing rule.",
+        "LpuImplicit — LpuImplicit — The User has access to records owned by high-volume Experience Cloud site users via a share group.",
+        "ARImplicit — ARImplicit — The User, who belongs to a partner or customer account, has access to the Lead via an account relationship data sharing rule."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-leadshare.html#rowcause",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "UserOrGroupId",
+      "dataType": "reference",
+      "label": null,
+      "description": "ID of the User or Group that has been given access to the Lead. This field can’t be updated.\nThis is a polymorphic relationship field.",
+      "referenceTo": [
+        "Group",
+        "User"
+      ],
+      "relationshipName": "UserOrGroup",
+      "childRelationshipName": null,
+      "polymorphic": true,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-leadshare.html#userorgroupid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

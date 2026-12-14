@@ -1,0 +1,303 @@
+{
+  "apiName": "LiveChatTranscriptEvent",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Captures specific events that occur over the lifetime of a chat.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-livechattranscriptevent.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "create()",
+        "delete()",
+        "getDeleted()",
+        "getUpdated()",
+        "query()",
+        "retrieve()",
+        "undelete()",
+        "update()",
+        "upsert()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-livechattranscriptevent.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "associatedObjects",
+      "value": [
+        {
+          "name": "LiveChatTranscriptChangeEvent",
+          "introduced": "62.0"
+        }
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-livechattranscriptevent.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "usage",
+      "value": "Use this object to query and manage live chat transcript events.\nLiveChatTranscriptEvent records are inserted after the chat is closed and the LiveTranscript record updated). However, the trigger on the LiveChatTranscriptEvent sObject fires separately on each LiveChatTranscriptEvent record within the same transaction.\nAll the LiveChatTranscriptEvent records are inserted in a single transaction but one by one. For example, the trigger is executed for each individual record.\n>' +l.Detail);\n}\">\nTo avoid hitting any governors and limits, design your functionality considering this behavior. You can execute the logic by filtering the records based on the Type field of LiveChatTranscriptEvent.",
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-livechattranscriptevent.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "LiveChatTranscriptEvent — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-livechattranscriptevent.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "AgentId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID of the agent associated with the event.",
+      "referenceTo": [
+        "User"
+      ],
+      "relationshipName": "Agent",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-livechattranscriptevent.html#agentid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Detail",
+      "dataType": "string",
+      "label": null,
+      "description": "Details associated with the event.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "28.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-livechattranscriptevent.html#detail",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "28.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LiveChatTranscriptId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID of the live chat transcript associated with the event.",
+      "referenceTo": [
+        "LiveChatTranscript"
+      ],
+      "relationshipName": "LiveChatTranscript",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-livechattranscriptevent.html#livechattranscriptid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Name",
+      "dataType": "string",
+      "label": null,
+      "description": "The name of the event.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Autonumber",
+        "Defaulted on create",
+        "Filter",
+        "idLookup",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-livechattranscriptevent.html#name",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Time",
+      "dataType": "datetime",
+      "label": null,
+      "description": "The time at which the event happened.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-livechattranscriptevent.html#time",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Type",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The kind of event that occurred.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Accept — Accept — Accepted",
+        "AgentBlocked — AgentBlocked — Blocked by Agent",
+        "AlertCriticalWaitChat — AlertCriticalWaitChat — Critical Wait Alert Time Reached",
+        "CancelBlocked — CancelBlocked — Cancel (Blocked)",
+        "CancelNoAgent — CancelNoAgent — Cancel (No Agent)",
+        "CancelNoQueue — CancelNoQueue — Cancel (No Queue)",
+        "CancelVisitor — CancelVisitor — Canceled by Visitor",
+        "ChasitorIdleTimeout — ChasitorIdleTimeout — Visitor Idle Time-Out",
+        "ChasitorIdleTimeoutWarningCleared — ChasitorIdleTimeoutWarningCleared — Visitor Idle Time-Out Warning Cleared",
+        "ChasitorIdleTimeoutWarningTriggered — ChasitorIdleTimeoutWarningTriggered — Visitor Idle Time-Out Warning Appeared",
+        "ChatRequest — ChatRequest — Chat Requested",
+        "ChatResumedAfterTransfer — ChatResumedAfterTransfer — Chat resumed",
+        "ChatbotEndChat — ChatbotEndChat — Chatbot end chat",
+        "ChatbotEndedChatByAction — ChatbotEndedChatByAction — Conversation ended by automated action",
+        "ChatbotEstablished — ChatbotEstablished — Accepted by Chatbot",
+        "ChatbotNotEstablished — ChatbotNotEstablished — Chatbot Request Failed",
+        "ChoiceRoute — ChoiceRoute — Routed (Choice)",
+        "ClearCriticalWaitChat — ClearCriticalWaitChat — Critical Wait Alert Cleared",
+        "ConferenceRequest — ConferenceRequest — Chat Conference Requested",
+        "ConferenceRequestCanceled — ConferenceRequestCanceled — Chat Conference Canceled",
+        "ConferenceRequestDeclined — ConferenceRequestDeclined — Chat Conference Declined",
+        "ConnectionTimeout — ConnectionTimeout — Visitor connection timed out. Available in API version 38.0 and later.",
+        "ConnectionWarning — ConnectionWarning — Warning that visitor hasn’t been connected for some time and that the connection times out soon. Available in API version 38.0 and later.",
+        "DeclineManual — DeclineManual — Decline (Manual)",
+        "DeclineTimeout — DeclineTimeout — Decline (Timeout)",
+        "EndAgent — EndAgent — Ended by Agent",
+        "EndVisitor — EndVisitor — Ended by Visitor",
+        "Enqueue — Enqueue — Queued",
+        "FileCanceledAgent — FileCanceledAgent — File Transfer Canceled by Agent",
+        "FileCanceledChasitor — FileCanceledChasitor — File Transfer Canceled by Visitor",
+        "FileTransferFailure — FileTransferFailure — File Transfer Failure",
+        "FileTransferRequested — FileTransferRequested — File Transfer Requested by Agent",
+        "FileTransferSuccess — FileTransferSuccess — File Transfer Success",
+        "FileTransferToChasitor — FileTransferToChasitor — File Transfer Initiated by Agent",
+        "FlagLoweredAgent — FlagLoweredAgent — Flag Lowered by Agent",
+        "FlagLoweredSupervisor — FlagLoweredSupervisor — Flag Lowered by Supervisor",
+        "FlagRaised — FlagRaised — Flag Raised",
+        "LeaveAgent — LeaveAgent — Agent Left",
+        "LeaveVisitor — LeaveVisitor — Visitor Left",
+        "OperatorJoinedConference — OperatorJoinedConference — Agent Joined Conference",
+        "OperatorLeftConference — OperatorLeftConference — Agent Left Conference",
+        "Other — Other",
+        "PushAssignment — PushAssignment — Routed (Push)",
+        "SensitiveDataAgent — SensitiveDataAgent — Sensitive data blocked (Agent)",
+        "SensitiveDataSupervisor — SensitiveDataSupervisor — Sensitive data blocked (Supervisor)",
+        "SensitiveDataVisitor — SensitiveDataVisitor — Sensitive data blocked (Visitor)",
+        "Transfer — Transfer — Transfer Accepted",
+        "TransferCancelled — TransferCancelled — Transfer Request Canceled",
+        "TransferDeclined — TransferDeclined — Transfer Request Declined",
+        "TransferRequest — TransferRequest — Transfer Requested",
+        "TransferToBotFailed — TransferToBotFailed — Transfer to bot failed",
+        "TransferToButtonFailed — TransferToButtonFailed — Transfer to button failed",
+        "TransferToQueueFailed — TransferToQueueFailed — Transfer to queue failed",
+        "TransferredToBot — TransferredToBot — Transferred to bot",
+        "TransferredToButton — TransferredToButton — Transferred to button",
+        "TransferredToQueue — TransferredToQueue — Transferred to queue",
+        "TransferredToSbrSkill — TransferredToSbrSkill — Transferred to skill",
+        "TransferredToSbrSkillFailed — TransferredToSbrSkillFailed — Transfer to skill failed",
+        "Unassigned — Unassigned"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-livechattranscriptevent.html#type",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "apiName": "Profile",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Represents a profile, which defines a set of permissions to perform different operations. Operations can include creating a custom profile or querying, adding, updating, or deleting information.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-profile.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "create()",
+        "delete()",
+        "describeSObjects()",
+        "getDeleted()",
+        "getUpdated()",
+        "query()",
+        "retrieve()",
+        "search()",
+        "update()",
+        "upsert()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-profile.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "specialAccessRules",
+      "value": [
+        "As of Summer ’20 and later, Customer Portal and Partner Portal users can’t access this object. Client settings Field permissions Layout assignments Object permissions Permission dependencies Permission set tab settings Permission set group components Record types",
+        "Starting in Winter ’21, only users with correct permissions can view profile names other than their own if the Profile Filtering setting is enabled. Profile names are also exposed when users with permissions to perform the following tasks take these actions:",
+        "Create a tab or record type with a wizard step that includes the assignment of tabs and record types to profiles.",
+        "Configure a login flow where viewing profile lists is required to make flow associations.",
+        "Set up delegated admins where looking up profiles is needed to identify assignable profiles.",
+        "Administer an org as a delegated customer admin.",
+        "Administer an org as a delegated admin to view and assign profiles of the delegated group. :::"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-profile.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "usage",
+      "value": "Use the Profile object to create custom profiles that start without any permissions enabled except for required permissions for the profile’s user license. While you can use the Profile Metadata type to deploy profiles, we recommend that you use the Profile SOAP API object because it allows you to create empty profiles.\nYou can also query the set of currently configured user profiles in your org. Your client application can use Profile objects to obtain valid profile IDs for use when querying or modifying users through the API.\nIn the user interface, profiles can be used to assign user licenses from specific pools (Lightning Platform user license or Salesforce user license, for example). When users are reassigned to profiles with different license types, the number of available licenses in the old license type pool increases, one per user assignment updated. Also, the number of available licenses decreases by the same amount in the new license type pool.",
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-profile.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "Profile — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-profile.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "DefaultApplicationId",
+      "dataType": "reference",
+      "label": null,
+      "description": null,
+      "referenceTo": [
+        "TabSet"
+      ],
+      "relationshipName": "DefaultApplication",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "25.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-profile.html#defaultapplicationid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "25.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Description",
+      "dataType": "string",
+      "label": null,
+      "description": "Description of the profile.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "7.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-profile.html#description",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "7.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "IsSsoEnabled",
+      "dataType": "boolean",
+      "label": null,
+      "description": "If true, users assigned to this profile can delegate username and password authentication to a corporate database instead of the user database.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-profile.html#isssoenabled",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Name",
+      "dataType": "string",
+      "label": null,
+      "description": "The name of the profile.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "idLookup",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-profile.html#name",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Type",
+      "dataType": "picklist",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-profile.html#type",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "UsageType",
+      "dataType": "picklist",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": "28.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-profile.html#usagetype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "28.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "UserLicenseId",
+      "dataType": "reference",
+      "label": null,
+      "description": "ID of the UserLicense associated with this profile.\nThis is a relationship field.",
+      "referenceTo": [
+        "UserLicense"
+      ],
+      "relationshipName": "UserLicense",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": "10.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-profile.html#userlicenseid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "10.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "UserType",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The category of user license. Each UserType is associated with one or more UserLicense records. Each UserLicense is associated with one or more profiles. In API version 10.0 and later, valid values include:\nStandard: user license. This user type also includes Salesforce Platform and Salesforce Platform One user licenses. Label is Standard.\nPowerPartner: User whose access is limited because they’re a partner and typically access the application through a partner portal or Experience Cloud site. Label is Partner.\nCspLitePortal: user whose access is limited because they’re an org’s customer and access the application through a Customer Portal or Experience Cloud site. Label is High Volume Portal.\nCustomerSuccess: user whose access is limited because they’re an org’s customer and access the application through a Customer Portal. Label is Customer Portal User.\nPowerCustomerSuccess: user whose access is limited because they’re an org’s customer and access the application through a Customer Portal. Label is Customer Portal Manager.\nUsers with this license type can view and edit data they directly own or data owned by or shared with users below them in the Customer Portal role hierarchy.\nCsnOnly: user whose access to the application is limited to Chatter. This user type includes Chatter Free and Chatter moderator users. Label is Chatter Free.\nGuest: user whose access is limited because they’re an unauthenticated user without login credentials. Label is ** Guest**.\nUserType replaces LicenseType, which is unavailable as of API version 10.0. In API versions 8.0 and 9.0 LicenseType is still available with the following valid values:\nAUL: Lightning Platform user license. Label is Apex Platform.\nAUL1: Lightning Platform user license with only one user. Label is Apex Platform One.\nSalesforce: Salesforce user license. Label is Salesforce.\nPackageManager: user who can create and work with managed packages for AppExchange. Label is Package Manager.\nPRM: user whose access is limited because they’re a partner and typically accesses the application through a partner portal. Label is Partner.\nCustomerUser: user whose access is limited because they’re an org’s customer and accesses the application through a Customer Portal. Label is Customer Portal User.\nCustomerManager: user whose access is limited because they’re an org’s customer and accesses the application through a Customer Portal. Label is Customer Portal Manager.\nUsers with this license type can view and edit data they directly own or data owned by or shared with users below them in the Customer Portal role hierarchy.\nIn API version 53.0 and later, you can’t set the value of UserType using Apex.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": "10.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-profile.html#usertype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "10.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

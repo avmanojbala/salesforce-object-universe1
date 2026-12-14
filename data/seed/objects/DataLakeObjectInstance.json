@@ -1,0 +1,856 @@
+{
+  "apiName": "DataLakeObjectInstance",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Represents a data lake object (DLO).",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "create()",
+        "delete()",
+        "describeLayout()",
+        "describeSObjects()",
+        "getDeleted()",
+        "getUpdated()",
+        "query()",
+        "retrieve()",
+        "search()",
+        "undelete()",
+        "update()",
+        "upsert()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "associatedObjects",
+      "value": [
+        {
+          "name": "DataLakeObjectInstanceHistory",
+          "introduced": null
+        },
+        {
+          "name": "DataLakeObjectInstanceFeed",
+          "introduced": null
+        }
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "DataLakeObjectInstance — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "AccelerationEnabled",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Indicates whether acceleration is turned on for external DLOs (YES) or not (NO). Acceleration increases how frequently DLO data is refreshed.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": "58.0",
+      "possibleValues": [
+        "NO — NO",
+        "YES — YES"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#accelerationenabled",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "58.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "AccelerationSchedule",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Incremental refresh frequency for an external DLO. How often the system runs acceleration when AccelerationEnabled is YES.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": "58.0",
+      "possibleValues": [
+        "EVERY_12_HOURS — EVERY_12_HOURS",
+        "EVERY_24_HOURS — EVERY_24_HOURS",
+        "EVERY_4_HOURS — EVERY_4_HOURS",
+        "EVERY_7_DAYS — EVERY_7_DAYS"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#accelerationschedule",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "58.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Billable",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Indicates if this DLO is usage-metered (billable).",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": "61.0",
+      "possibleValues": [
+        "YES — YES"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#billable",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "61.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Category",
+      "dataType": "string",
+      "label": null,
+      "description": "Type of DLO (for example: Engagement).",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "56.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#category",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "56.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "DataLakeObjectNamespacePrefix",
+      "dataType": "string",
+      "label": null,
+      "description": "Namespace prefix of the related MktDataLakeObject developer name in a Developer Edition org. Used with the MktDataLakeObjectDeveloperName field to look up the single DLO that matches a namespaced DLO.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "63.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#datalakeobjectnamespaceprefix",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "63.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "DataLakeObjectRef",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Reference to the MktDataLakeObject that corresponds to this DLO when standard DLOs are enabled. Stores the standard DLO API reference (EnumOrId-style), for example Account_std__dll, in place of or in addition to the legacy MktDataLakeObject Id. Custom DLOs still use the ID in the other reference field.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": "63.0",
+      "possibleValues": [
+        "Account_std__dll — Account_std__dll",
+        "ApiGrounding_std__dll — ApiGrounding_std__dll",
+        "BenefitType_std__dll — BenefitType_std__dll",
+        "Benefit_std__dll — Benefit_std__dll",
+        "Case_std__dll — Case_std__dll",
+        "CatalogEnrichment_std__dll — CatalogEnrichment_std__dll",
+        "CatalogMetadataRelationship_std__dll — CatalogMetadataRelationship_std__dll",
+        "CatalogMetadata_std__dll — CatalogMetadata_std__dll",
+        "ConsumptionResourceTags_std__dll — ConsumptionResourceTags_std__dll",
+        "Contact_std__dll — Contact_std__dll",
+        "ForecastingFact_std__dll — ForecastingFact_std__dll",
+        "ForecastingItem_std__dll — ForecastingItem_std__dll",
+        "FtestMain_std__dll — FtestMain_std__dll",
+        "FtestMetadataDlo_std__dll — FtestMetadataDlo_std__dll",
+        "GameDefinition_std__dll — GameDefinition_std__dll",
+        "GameParticipant_std__dll — GameParticipant_std__dll",
+        "GameReward_std__dll — GameReward_std__dll",
+        "JournalSubType_std__dll — JournalSubType_std__dll",
+        "JournalType_std__dll — JournalType_std__dll",
+        "KnowledgeLayoutAssignment_std__dll — KnowledgeLayoutAssignment_std__dll",
+        "KnowledgeLayout_std__dll — KnowledgeLayout_std__dll",
+        "ListEmail_std__dll — ListEmail_std__dll",
+        "LoyaltyAggrPointExprLedger_std__dll — LoyaltyAggrPointExprLedger_std__dll",
+        "LoyaltyMemberCurrency_std__dll — LoyaltyMemberCurrency_std__dll",
+        "LoyaltyMemberTier_std__dll — LoyaltyMemberTier_std__dll",
+        "LoyaltyPartnerProduct_std__dll — LoyaltyPartnerProduct_std__dll",
+        "LoyaltyPgmEngmtAttrLimit_std__dll — LoyaltyPgmEngmtAttrLimit_std__dll",
+        "LoyaltyPgmEngmtAttrProm_std__dll — LoyaltyPgmEngmtAttrProm_std__dll",
+        "LoyaltyPgmEngmtAttribute_std__dll — LoyaltyPgmEngmtAttribute_std__dll",
+        "LoyaltyPgmGroupMbrRlnsp_std__dll — LoyaltyPgmGroupMbrRlnsp_std__dll",
+        "LoyaltyPgmMbrAttributeVal_std__dll — LoyaltyPgmMbrAttributeVal_std__dll",
+        "LoyaltyPgmPartnerCurrency_std__dll — LoyaltyPgmPartnerCurrency_std__dll",
+        "LoyaltyPgmPartnerPromotion_std__dll — LoyaltyPgmPartnerPromotion_std__dll",
+        "LoyaltyProgramBadge_std__dll — LoyaltyProgramBadge_std__dll",
+        "LoyaltyProgramCurrency_std__dll — LoyaltyProgramCurrency_std__dll",
+        "LoyaltyProgramMbrPromotion_std__dll — LoyaltyProgramMbrPromotion_std__dll",
+        "LoyaltyProgramMemberCase_std__dll — LoyaltyProgramMemberCase_std__dll",
+        "LoyaltyProgramMemberMerge_std__dll — LoyaltyProgramMemberMerge_std__dll",
+        "LoyaltyProgramPartner_std__dll — LoyaltyProgramPartner_std__dll",
+        "LoyaltyProgram_std__dll — LoyaltyProgram_std__dll",
+        "LoyaltyTierBenefit_std__dll — LoyaltyTierBenefit_std__dll",
+        "LoyaltyTierGroup_std__dll — LoyaltyTierGroup_std__dll",
+        "LoyaltyTier_std__dll — LoyaltyTier_std__dll",
+        "ManagedContentVariant_std__dll — ManagedContentVariant_std__dll",
+        "ManagedContent_std__dll — ManagedContent_std__dll",
+        "MemberBenefit_std__dll — MemberBenefit_std__dll",
+        "OpportunityContactRole_std__dll — OpportunityContactRole_std__dll",
+        "ProductCatalog_std__dll — ProductCatalog_std__dll",
+        "ProductCategoryProduct_std__dll — ProductCategoryProduct_std__dll",
+        "ProductCategory_std__dll — ProductCategory_std__dll",
+        "PromotionLoyaltyPtnrProdt_std__dll — PromotionLoyaltyPtnrProdt_std__dll",
+        "PromotionMarketSegment_std__dll — PromotionMarketSegment_std__dll",
+        "PromotionPartyUsage_std__dll — PromotionPartyUsage_std__dll",
+        "Promotion_std__dll — Promotion_std__dll",
+        "VoucherDefinition_std__dll — VoucherDefinition_std__dll",
+        "Voucher_std__dll — Voucher_std__dll"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#datalakeobjectref",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "63.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "DataLakeObjectStatus",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Status of this DLO. You can’t change a DLO when it’s in the PROCESSING state. If you make any changes to a DLO, this field will be in the PROCESSING state, and later ACTIVE when the update is complete.\nThe default value is PROCESSING.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": [
+        "ACTIVE — ACTIVE",
+        "DELETING — DELETING",
+        "ERROR — ERROR",
+        "INACTIVE — INACTIVE",
+        "NONE — NONE",
+        "PROCESSING — PROCESSING (default)"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#datalakeobjectstatus",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "DeletionRecordsDataLakeObject",
+      "dataType": "string",
+      "label": null,
+      "description": "API name of the DLO that stores deletion records associated with this DLO.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "64.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#deletionrecordsdatalakeobject",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "64.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Description",
+      "dataType": "string",
+      "label": null,
+      "description": "Description of the DLO.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#description",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ExternalName",
+      "dataType": "string",
+      "label": null,
+      "description": "Name of the DLO in the external data source.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "56.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#externalname",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "56.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ExternalObjectErrorCode",
+      "dataType": "string",
+      "label": null,
+      "description": "Provider-specific or internal error code when the external DLO reports an error (pairs with ExternalObjectErrorStatus).",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "59.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#externalobjecterrorcode",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "59.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ExternalObjectErrorStatus",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Activity status of an external DLO.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": "59.0",
+      "possibleValues": [
+        "ACTIVE — ACTIVE",
+        "ERROR — ERROR"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#externalobjecterrorstatus",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "59.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "HydrationStatus",
+      "dataType": "picklist",
+      "label": null,
+      "description": "How fully this DLO has been hydrated in storage (all data available vs. partial vs. not yet loaded).",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": "63.0",
+      "possibleValues": [
+        "Hydrated — Hydrated",
+        "PartiallyHydrated — PartiallyHydrated",
+        "Unhydrated — Unhydrated"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#hydrationstatus",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "63.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastDataChangeStatusDateTime",
+      "dataType": "datetime",
+      "label": null,
+      "description": "Date and time of the most recent data change or ingestion status transition relevant to this DLO.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "63.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#lastdatachangestatusdatetime",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "63.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastDataChangeStatusErrorCode",
+      "dataType": "string",
+      "label": null,
+      "description": "Error code explaining the last data change failure.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "63.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#lastdatachangestatuserrorcode",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "63.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastRefreshDate",
+      "dataType": "datetime",
+      "label": null,
+      "description": "Last date when ingested or synced data for this DLO was refreshed.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#lastrefreshdate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastSyncedFingerprint",
+      "dataType": "textarea",
+      "label": null,
+      "description": "Content or schema fingerprint from the last successful sync, used to detect when upstream data or layout changes.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Nillable"
+      ],
+      "introducedIn": "63.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#lastsyncedfingerprint",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "63.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "MktDataLakeObjectDeveloperName",
+      "dataType": "string",
+      "label": null,
+      "description": "Developer name of the related MktDataLakeObject. For a namespaced DLO, this is paired with DataLakeObjectNamespacePrefix. For a standard DLO, this may be the standard DLO’s API name**.**",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "63.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#mktdatalakeobjectdevelopername",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "63.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "MktDataLakeObjectId",
+      "dataType": "reference",
+      "label": null,
+      "description": null,
+      "referenceTo": [
+        "MktDataLakeObject"
+      ],
+      "relationshipName": "MktDataLakeObject",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "53.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#mktdatalakeobjectid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "53.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "MktDataLakeObjectLabel",
+      "dataType": "string",
+      "label": null,
+      "description": "User-defined label of the DLO.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "64.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#mktdatalakeobjectlabel",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "64.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Name",
+      "dataType": "string",
+      "label": null,
+      "description": "Name of the DLO.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "idLookup",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#name",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ProblemRecordsDataLakeObject",
+      "dataType": "string",
+      "label": null,
+      "description": "API name of the DLO that stores failed records for this DLO.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "61.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#problemrecordsdatalakeobject",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "61.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Storage",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Where the DLO’s physical data resides. For standard DLOs, the query path can default this to LOCAL when not set.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": "58.0",
+      "possibleValues": [
+        "EXTERNAL — EXTERNAL",
+        "LOCAL — LOCAL"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#storage",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "58.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "SyncStatus",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Synchronization status of the DLO. For external DLOs, this field exposes connection issues. With standard DLOs, this field is read and written at the same time as DataLakeObjectStatus to reflect ingestion state.\nThe default value is PROCESSING.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": "63.0",
+      "possibleValues": [
+        "ACTIVE — ACTIVE",
+        "DELETING — DELETING",
+        "ERROR — ERROR",
+        "INACTIVE — INACTIVE",
+        "NONE — NONE",
+        "PROCESSING — PROCESSING (default)"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#syncstatus",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "63.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "TotalNumberOfFields",
+      "dataType": "int",
+      "label": null,
+      "description": "Total number of fields in the DLO.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "62.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#totalnumberoffields",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "62.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "TotalRecords",
+      "dataType": "long",
+      "label": null,
+      "description": "Total number of records stored in the DLO.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-datalakeobjectinstance.html#totalrecords",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

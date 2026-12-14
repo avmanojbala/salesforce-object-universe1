@@ -1,0 +1,413 @@
+{
+  "apiName": "PartnerNetworkRecordConnection",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Represents a record shared between Salesforce organizations using Salesforce to Salesforce.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-partnernetworkrecordconnection.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "create()",
+        "query()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-partnernetworkrecordconnection.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "specialAccessRules",
+      "value": [
+        "As of Winter ’21 and later, only authenticated internal and external users can access this object."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-partnernetworkrecordconnection.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "usage",
+      "value": "When you create a PartnerNetworkRecordConnection, you forward a record to a connection.\nAttempting to forward a record from an object to which the connection is not subscribed results in an Invalid Partner Network Status error.\nWhen you delete a PartnerNetworkRecordConnection, you stop sharing a record with a connection.\nTo share a record, use the following fields: LocalRecordID and ConnectionId\nTo share a child of a parent record, use the following fields: LocalRecordID, ConnectionId, and ParentRecordID\nTo share a child of a parent record and its child records, use the following fields: LocalRecordID, ConnectionId, ParentRecordID, and RelatedRecords\nIf the organization does not have Salesforce to Salesforce enabled, the PartnerNetworkRecordConnection object is not available, and you can’t access it using the API.",
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-partnernetworkrecordconnection.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "PartnerNetworkRecordConnection — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-partnernetworkrecordconnection.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "ConnectionId",
+      "dataType": "reference",
+      "label": null,
+      "description": "Required. ID of the connection a record is shared with.",
+      "referenceTo": [
+        "PartnerNetworkConnection"
+      ],
+      "relationshipName": "Connection",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-partnernetworkrecordconnection.html#connectionid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "EndDate",
+      "dataType": "datetime",
+      "label": null,
+      "description": "Date that sharing of the record was stopped.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-partnernetworkrecordconnection.html#enddate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LocalRecordId",
+      "dataType": "reference",
+      "label": null,
+      "description": "Required. ID of the shared record.",
+      "referenceTo": [
+        "Account",
+        "Attachment",
+        "Case",
+        "Contact",
+        "EmailMessage",
+        "FeedComment",
+        "FeedItem",
+        "Lead",
+        "Opportunity",
+        "OpportunityLineItem",
+        "Product2",
+        "Task",
+        "CustomEntityDataTemplate"
+      ],
+      "relationshipName": "LocalRecord",
+      "childRelationshipName": null,
+      "polymorphic": true,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-partnernetworkrecordconnection.html#localrecordid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ParentRecordId",
+      "dataType": "reference",
+      "label": null,
+      "description": "ID of the parent record of the shared record.",
+      "referenceTo": [
+        "Account",
+        "Case",
+        "Contact",
+        "Lead",
+        "Opportunity",
+        "Product2",
+        "Task",
+        "CustomEntityDataTemplate"
+      ],
+      "relationshipName": "ParentRecord",
+      "childRelationshipName": null,
+      "polymorphic": true,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-partnernetworkrecordconnection.html#parentrecordid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "PartnerRecordId",
+      "dataType": "reference",
+      "label": null,
+      "description": "ID of the shared record in the connection’s organization.",
+      "referenceTo": [
+        "Lead",
+        "Opportunity",
+        "Account",
+        "Contact",
+        "Case",
+        "Task",
+        "Product2",
+        "OpportunityLineItem",
+        "Attachment",
+        "EmailMessage",
+        "FeedItem",
+        "FeedComment",
+        "PartnerNetworkLeadStage",
+        "PartnerNetworkOppStage",
+        "PartnerNetworkStage",
+        "PartnerNetworkAccountStage",
+        "PartnerNetworkContactStage",
+        "PartnerNetworkCaseStage",
+        "PartnerNetworkProductStage",
+        "CustomEntityData"
+      ],
+      "relationshipName": "PartnerRecord",
+      "childRelationshipName": null,
+      "polymorphic": true,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-partnernetworkrecordconnection.html#partnerrecordid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RelatedRecords",
+      "dataType": "string",
+      "label": null,
+      "description": "A comma-separated list of API names for child records to be shared with a parent record.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-partnernetworkrecordconnection.html#relatedrecords",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "SendClosedTasks",
+      "dataType": "boolean",
+      "label": null,
+      "description": "Forwards closed tasks related to the shared record.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-partnernetworkrecordconnection.html#sendclosedtasks",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "SendEmails",
+      "dataType": "boolean",
+      "label": null,
+      "description": "Sends an email notifying the connection’s representative that you have forwarded the record to them. Only new recipients of a record will receive a notification email.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-partnernetworkrecordconnection.html#sendemails",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "SendOpenTasks",
+      "dataType": "boolean",
+      "label": null,
+      "description": "Forwards open tasks related to the shared record.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-partnernetworkrecordconnection.html#sendopentasks",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "StartDate",
+      "dataType": "datetime",
+      "label": null,
+      "description": "Date that the shared record was accepted.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-partnernetworkrecordconnection.html#startdate",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Status",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The status of the shared record. One of the following values:",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Active (received) — Active (received)",
+        "Active (sent) — Active (sent)",
+        "Connected — Connected",
+        "Inactive — Inactive",
+        "Inactive (converted) — Inactive (converted)",
+        "Inactive (deleted) — Inactive (deleted)",
+        "Pending (sent) — Pending (sent)"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-partnernetworkrecordconnection.html#status",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

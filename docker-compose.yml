@@ -1,0 +1,8 @@
+services:
+  object-universe:
+    build: .
+    ports:
+      - "127.0.0.1:3001:3001"   # loopback only; change deliberately to expose
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

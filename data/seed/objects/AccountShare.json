@@ -1,0 +1,308 @@
+{
+  "apiName": "AccountShare",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Represents a sharing entry on an account.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-accountshare.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "create()",
+        "delete()",
+        "describeSObjects()",
+        "query()",
+        "retrieve()",
+        "update()",
+        "upsert()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-accountshare.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "specialAccessRules",
+      "value": [
+        "As of Summer ’20 and later, only users with access to the Account object can access this object. Customer Portal users can’t access this object."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-accountshare.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "usage",
+      "value": "This object allows you to determine which users and groups can view or edit Account records owned by other users.\nIf you attempt to create an AccountShare record that matches an existing record, the request updates any modified fields and returns the existing record.\nFor example, the following code finds all accounts owned by a user and manually shares them to a portal user.\nshares = new ArrayList();\nfor (SObject rec : result.getRecords()) {\nAccountShare share = new AccountShare();\nshare.setAccountId(rec.getId());\n//Set the portal user Id to share the accounts with\nshare.setUserOrGroupId(\"003D000000QA8Tl\");\nshare.setAccountAccessLevel(\"Edit\");\nshare.setOpportunityAccessLevel(\"Read\");\nshare.setCaseAccessLevel(\"Edit\");\nshares.add(share);\n}\nconn.create(shares.toArray(new AccountShare[shares.size()]));\">\nThis code shares the accounts that the user owns at the time, but not those accounts that are owned later. For these types of shares, use an owner-based sharing rule, such as AccountOwnerSharingRule.\nIf an account is shared in multiple ways with a user, you don’t always see multiple sharing records. If a user has access to an account for one or more of the following RowCause values, the records in the AccountShare object are compressed into one record with the highest level of access.\nImplicitParent\nManual\nOwner",
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-accountshare.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "AccountShare — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-accountshare.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "AccountAccessLevel",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Level of access that the User or Group has to the Account. This field must be set to an access level that is at least equal to the organization’s default Account access level. In addition, either this field, the OpportunityAccessLevel field, or the CaseAccessLevel field must be set higher than the organization’s default access level.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Read — Read",
+        "Edit — Edit",
+        "All — All"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-accountshare.html#accountaccesslevel",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "AccountId",
+      "dataType": "reference",
+      "label": null,
+      "description": "ID of the Account associated with this sharing entry. This field can’t be updated.\nThis is a relationship field.",
+      "referenceTo": [
+        "Account"
+      ],
+      "relationshipName": "Account",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-accountshare.html#accountid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "CaseAccessLevel",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Level of access that the User or Group has to cases associated with the account. This field must be set to an access level that is at least equal to the organization’s default CaseAccessLevel. This field can’t be updated via the API if the AccountAccessLevel field is set to All. You can’t update this field for the associated account owner via the API. You must update the account owner’s CaseAccessLevel via the Salesforce user interface.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "None — None",
+        "Read — Read",
+        "Edit — Edit"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-accountshare.html#caseaccesslevel",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ContactAccessLevel",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Level of access that the User or Group has to contacts associated with the account. This field must be set to an access level that is at least equal to the organization’s default ContactAccessLevel. This field can’t be updated via the API if the ContactAccessLevel field is set to “Controlled by Parent.” You can’t update this field for the associated account owner using the API. You must update the account owner’s ContactAccessLevel via the Salesforce user interface.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "10.0",
+      "possibleValues": [
+        "None — None",
+        "Read — Read",
+        "Edit — Edit"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-accountshare.html#contactaccesslevel",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "10.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "OpportunityAccessLevel",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Level of access that the User or Group has to opportunities associated with the Account.\nThis field must be set to an access level that is at least equal to the organization’s default opportunity access level. This field can’t be updated via the API if the AccountAccessLevel field is set to All. You can’t use the API to update this field for the associated Account owner. You must update the Account owner’s opportunityAccessLevel via the Salesforce user interface.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "None — None",
+        "Read — Read",
+        "Edit — Edit"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-accountshare.html#opportunityaccesslevel",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RowCause",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Reason that this sharing entry exists. If no value is specified, the field defaults to Manual. All RowCause values except Manual and custom values are read-only. After the sharing entry is created, this field can’t be edited.\nValid values include:",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Manual — Manual — The User or Group has access because a User with “All” access manually shared the Account with the user or group.",
+        "Owner — Owner — The User is the owner of the Account",
+        "Team — Team — The User or Group has team access (is an AccountTeamMember).",
+        "Rule — Rule — The User or Group has access via an Account sharing rule.",
+        "GuestRule — GuestRule — The user or group has access via an Account guest user sharing rule.",
+        "ImplicitParent — ImplicitParent — The User or Group has access because they’re the owner of or have sharing access to records related to the account, such as opportunities, cases, contacts, contracts, or orders.",
+        "GuestParentImplicit — GuestParentImplicit — The guest user has access because they have access to records related to the Account, such as opportunities, cases, contacts, contracts, or orders.",
+        "LpuParentImplicit — LpuParentImplicit — The User has access because they have access to records related to the Account, which are owned by high-volume Experience Cloud site users and shared via a share group.",
+        "LpuImplicit — LpuImplicit — The User has access to records owned by high-volume Experience Cloud site users via a share group.",
+        "PortalImplicit — PortalImplicit — The Account is associated with the portal user.",
+        "ARImplicit — ARImplicit — The User, who belongs to a partner or customer account, has access to the Account via an account relationship data sharing rule.",
+        "Territory2AssociationManual — Territory2AssociationManual — With Sales Territories in API version 44.0 and earlier, the TerritoryManual reason code was written to AccountShare records when you manually assigned an account to a territory. In API version 45.0 and later, Territory2AssociationManual replaces all instances of TerritoryManual, and the Territory2AssociationManual reason code is written to AccountShare records when you manually assign an account to a territory.",
+        "Territory — Territory — The territory has access via a territory assignment rule.",
+        "TerritoryManual — TerritoryManual — Deprecated starting in API version 45.0 and replaced by the Territory2AssociationManual value."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-accountshare.html#rowcause",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "UserOrGroupId",
+      "dataType": "reference",
+      "label": null,
+      "description": "ID of the User or Group that has been given access to the Account. This field can’t be updated.\nThis is a polymorphic relationship field.",
+      "referenceTo": [
+        "Group",
+        "User"
+      ],
+      "relationshipName": "UserOrGroup",
+      "childRelationshipName": null,
+      "polymorphic": true,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-accountshare.html#userorgroupid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

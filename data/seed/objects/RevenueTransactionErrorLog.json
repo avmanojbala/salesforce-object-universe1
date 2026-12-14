@@ -1,0 +1,609 @@
+{
+  "apiName": "RevenueTransactionErrorLog",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Contains information about errors that occurred while processing a request. The error record persists until another error with the same category, primary record, and (optionally) related record occurs.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-revenuetransactionerrorlog.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "describeLayout()",
+        "describeSObjects()",
+        "getDeleted()",
+        "getUpdated()",
+        "query()",
+        "retrieve()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-revenuetransactionerrorlog.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "specialAccessRules",
+      "value": [
+        "This object is available with Subscription Management and Billing (Revenue Cloud).",
+        "For information about this object that’s available with Billing (Revenue Cloud), including its special access rules, see the Revenue Cloud Developer Guide."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-revenuetransactionerrorlog.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "RevenueTransactionErrorLog — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-revenuetransactionerrorlog.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "AsyncOperationTrackerId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID of the async operation tracker record created by the request. Async operation tracker records contain information about the status of the asynchronous process initiated by the request.\nThis field is a relationship field.",
+      "referenceTo": [
+        "AsyncOperationTracker"
+      ],
+      "relationshipName": "AsyncOperationTracker",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "60.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-revenuetransactionerrorlog.html#asyncoperationtrackerid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "60.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "BillingScheduleGroupId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID of the group related to the billing schedule with errors.\nThis field is a relationship field.",
+      "referenceTo": [
+        "BillingScheduleGroup"
+      ],
+      "relationshipName": "BillingScheduleGroup",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "64.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-revenuetransactionerrorlog.html#billingschedulegroupid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "64.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Category",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Provides context about the source of error. For example, if an error occurs while processing an /assets/collection/actions/initiate-cancellation request, the category is InitiateCancel.\nValid values are:\nAutomatedNegativeInvoiceLineConversion\nAutomaticRefunds",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "54.0",
+      "possibleValues": [
+        "ApplyAPI — ApplyAPI",
+        "ConvertNegativeInvoiceLineToCredit — ConvertNegativeInvoiceLineToCredit — Available in API version 56.0 and later.",
+        "Core Invoice Generation Failure — Core Invoice Generation Failure",
+        "CreditInvoiceAPI — CreditInvoiceAPI",
+        "CreditMemoRecoveryApi — CreditMemoRecoveryApi — Available in API version 66.0 and later.",
+        "CreditTaxIntegrationAPI — CreditTaxIntegrationAPI",
+        "BulkCurrencyConversion — BulkCurrencyConversion — Available in API version 66.0 and later.",
+        "InitiateAmendment — InitiateAmendment — Available in API version 56.0 and later.",
+        "InitiateCancel — InitiateCancel",
+        "InitiateRenewal — InitiateRenewal",
+        "InsufficientAccess — InsufficientAccess — Insufficient Access to start invoice run.",
+        "InvoiceBatchRun — InvoiceBatchRun",
+        "InvoiceBatchRunDebitConversion — InvoiceBatchRunDebitConversion — Available in API version 66.0 and later.",
+        "InvoiceBatchRunInvoiceGeneration — InvoiceBatchRunInvoiceGeneration",
+        "InvoiceBatchRunPostProcessor — InvoiceBatchRunPostProcessor",
+        "InvoiceBatchRunPreProcessor — InvoiceBatchRunPreProcessor",
+        "InvoiceBatchRunRecovery — InvoiceBatchRunRecovery",
+        "InvoiceBatchRunSelectionStep — InvoiceBatchRunSelectionStep",
+        "InvoiceBatchRunSplitInvoiceGeneration — InvoiceBatchRunSplitInvoiceGeneration — Available in API version 66.0 and later.",
+        "InvoiceBatchRunSummarizer — InvoiceBatchRunSummarizer",
+        "InvoiceBatchRunTaxProcessor — InvoiceBatchRunTaxProcessor",
+        "MaterialLineGeneration — MaterialLineGeneration — Available in API version 58.0 and later.",
+        "Invalid Tax API Input — Invalid Tax API Input",
+        "Invalid Tax Integration Input — Invalid Tax Integration Input",
+        "LoadSalesRecipientData — LoadSalesRecipientData — Available in API version 66.0 and later.",
+        "OrderTaxCalculationFailure — OrderTaxCalculationFailure — Available in API version 61.0.",
+        "OrderToAsset — OrderToAsset",
+        "OrderItemToAsset — OrderItemToAsset — Available in API version 59.0 and later.",
+        "OrderToBillingSchedule — OrderToBillingSchedule",
+        "PaymentSale — PaymentSale",
+        "PaymentScheduleGeneration — PaymentScheduleGeneration — Available in API version 56.0 and later",
+        "ProcessAutoQuote — ProcessAutoQuote — Available in API version 66.0 and later.",
+        "PstBaseStepFailure — PstBaseStepFailure — Available in API version 66.0 and later.",
+        "QuotePriceCalculationFailure — QuotePriceCalculationFailure — Available in API version 61.0.",
+        "QuoteTaxCalculationFailure — QuoteTaxCalculationFailure — Available in API version 61.0.",
+        "QuoteToOrder — QuoteToOrder — Available in API version 56.0 and later.",
+        "Post Tax API Failure — Post Tax API Failure",
+        "Post-Credit Tax Failure — Post-Credit Tax Failure",
+        "Pre-Credit Tax Failure — Pre-Credit Tax Failure",
+        "SetupEnergyAgreement — SetupEnergyAgreement — Available in API version 66.0 and later.",
+        "StandaloneCreditAPI — StandaloneCreditAPI",
+        "StatementOfAccountGeneration — StatementOfAccountGeneration — Available in API version 66.0 and later.",
+        "Tax API Failure — Tax API Failure",
+        "TransactionToContract — TransactionToContract — Available in API version 59.0 and later.",
+        "Unknown Failure — Unknown Failure — Available in API version 56.0 and later.",
+        "VoidCreditMemo — VoidCreditMemo — Available in API version 66.0 and later.",
+        "VoidPostedInvoiceAPI — VoidPostedInvoiceAPI"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-revenuetransactionerrorlog.html#category",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "54.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ConfiguratorErrorMessage",
+      "dataType": "textarea",
+      "label": null,
+      "description": "The text of the error message.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Nillable",
+        "Update"
+      ],
+      "introducedIn": "63.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-revenuetransactionerrorlog.html#configuratorerrormessage",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "63.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ErrorCode",
+      "dataType": "string",
+      "label": null,
+      "description": "The error code; for example, INVALID_INPUT.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-revenuetransactionerrorlog.html#errorcode",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ErrorLogNumber",
+      "dataType": "string",
+      "label": null,
+      "description": "An auto-generated unique ID that identifies the error.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Autonumber",
+        "Defaulted on create",
+        "Filter",
+        "idLookup",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-revenuetransactionerrorlog.html#errorlognumber",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ErrorMessage",
+      "dataType": "textarea",
+      "label": null,
+      "description": "Contains information about the error and how to resolve it.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-revenuetransactionerrorlog.html#errormessage",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "PrimaryRecord2Id",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID of the record that’s associated with this error. For example, if the error occurred while creating an invoice line from an order line, the primary2 ID is the ID of the order line.\nThis field is a polymorphic relationship field.",
+      "referenceTo": [
+        "Account",
+        "BillingSchedule",
+        "InvoiceLine",
+        "CreditMemoLine",
+        "CreditMemoInvApplication",
+        "PaymentLineInvoice",
+        "Order",
+        "RefundLinePayment",
+        "WebCart",
+        "LegalEntyAccountingPeriod",
+        "InvoiceLineTax",
+        "CreditMemoLineTax",
+        "CreditMemoLineInvoiceLine",
+        "DebitMemo",
+        "PaymentLineInvoiceLine",
+        "DebitMemoLine",
+        "InsurancePolicyTransaction",
+        "CreditMemoRefund",
+        "CreditMemoLineRefund"
+      ],
+      "relationshipName": "PrimaryRecord2",
+      "childRelationshipName": null,
+      "polymorphic": true,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "62.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-revenuetransactionerrorlog.html#primaryrecord2id",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "62.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "PrimaryRecordId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID of the record that’s associated with this error. For example, if the error occurred while creating an invoice from an order, the primary ID is the ID of the order.\nThis field is a polymorphic relationship field.",
+      "referenceTo": [
+        "Asset",
+        "AsyncOperationTracker",
+        "BillingBatchScheduler",
+        "BillingSchedule",
+        "CardPaymentMethod",
+        "CreditMemo",
+        "Invoice",
+        "InvoiceBatchRun",
+        "InvoiceBatchRunRecovery",
+        "Order",
+        "OrderItem",
+        "OrderItemSummary",
+        "OrderSummary",
+        "Payment",
+        "PaymentGateway",
+        "Quote",
+        "Refund",
+        "RevenueAsyncOperation",
+        "InvBatchDraftToPostedRun",
+        "PaymentBatchRun",
+        "PriceSheetDefinition",
+        "RuleLibrary"
+      ],
+      "relationshipName": "PrimaryRecord",
+      "childRelationshipName": null,
+      "polymorphic": true,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-revenuetransactionerrorlog.html#primaryrecordid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "PrimaryTextRecord",
+      "dataType": "string",
+      "label": null,
+      "description": "The identifier of the primary record associated with the error log. For example, if the error occurred while creating an invoice from an order, the primary text Record ID is the ID of the order.\nThere are two other fields in the same entity, PrimaryRecord and PrimaryRecord2, that are polymorphic fields, so they’re limited to storing IDs from objects in their respective domains. Use this text field for all objects.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "63.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-revenuetransactionerrorlog.html#primarytextrecord",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "63.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RelatedRecord2Id",
+      "dataType": "reference",
+      "label": null,
+      "description": "Optional. The ID of a record that can provide additional context about the error. For example, if PrimaryRecord2Id is the ID of an invoice line, this field could be the ID of an invoice line tax.\nThis field is a polymorphic relationship field.",
+      "referenceTo": [
+        "CreditMemoLine",
+        "InvoiceLine",
+        "Payment",
+        "Refund",
+        "PaymentLineInvoice",
+        "RefundLinePayment",
+        "CartItem",
+        "CreditMemoLineInvoiceLine",
+        "CreditMemoLineTax",
+        "DebitMemo",
+        "InvoiceLineTax",
+        "PaymentLineInvoiceLine",
+        "GeneralLedgerAcctAsgntRule",
+        "FileBasedDataImport",
+        "InsPolicyTransactionDetail",
+        "GeneralLedgerAccount"
+      ],
+      "relationshipName": "RelatedRecord2",
+      "childRelationshipName": null,
+      "polymorphic": true,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "62.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-revenuetransactionerrorlog.html#relatedrecord2id",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "62.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RelatedRecordId",
+      "dataType": "reference",
+      "label": null,
+      "description": "Optional. The ID of a record that can provide additional context about the error. For example, if PrimaryRecordId is the ID of an order, this field could be the ID of an order item.\nThis field is a polymorphic relationship field.",
+      "referenceTo": [
+        "Asset",
+        "BillingBatchScheduler",
+        "BillingSchedule",
+        "BillingScheduleGroup",
+        "CreditMemo",
+        "CreditMemoLine",
+        "Invoice",
+        "InvoiceBatchRun",
+        "InvoiceLine",
+        "OrderItem",
+        "OrderItemSummary",
+        "Payment",
+        "PaymentSchedule",
+        "PaymentScheduleItem",
+        "QuoteLineItem",
+        "Refund",
+        "InvBatchDraftToPostedRun",
+        "PriceSheetEntry"
+      ],
+      "relationshipName": "RelatedRecord",
+      "childRelationshipName": null,
+      "polymorphic": true,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-revenuetransactionerrorlog.html#relatedrecordid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Request",
+      "dataType": "textarea",
+      "label": null,
+      "description": "Optional. A field providing additional information linking the error with the request.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Nillable",
+        "Update"
+      ],
+      "introducedIn": "63.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-revenuetransactionerrorlog.html#request",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "63.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RequestIdentifier",
+      "dataType": "string",
+      "label": null,
+      "description": "The unique ID returned by the request. Use this ID to identify the revenue transaction error log records for a specific request.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "idLookup",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "57.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-revenuetransactionerrorlog.html#requestidentifier",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "57.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Severity",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The severity type for the error message.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "63.0",
+      "possibleValues": [
+        "Error — Error",
+        "Warning — Warning"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-revenuetransactionerrorlog.html#severity",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "63.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

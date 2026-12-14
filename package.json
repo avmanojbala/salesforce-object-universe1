@@ -1,0 +1,27 @@
+{
+  "name": "salesforce-object-universe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Standalone, offline Salesforce documentation and metadata explorer. No Salesforce org connectivity.",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "db:build": "npm run build -w backend",
+    "validate": "npm run validate -w backend",
+    "dev:api": "npm run dev -w backend",
+    "dev:web": "npm run dev -w frontend",
+    "build:web": "npm run build -w frontend",
+    "start": "npm run build:web && npm run db:build && npm start -w backend",
+    "check:offline": "node scripts/check-offline.mjs",
+    "test": "npm test -w backend && npm run test:ingest && npm run check:offline",
+    "ingest": "node ingest/src/cli.js run",
+    "ingest:list": "node ingest/src/cli.js list",
+    "test:ingest": "node --test ingest/test/parse.test.js",
+    "security:audit": "npm audit --omit=dev"
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "apiName": "MessagingChannelUsage",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Represents the status of an enhanced Messaging channel or of an application in a Unified Messaging channel.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-messagingchannelusage.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "create()",
+        "describeSObjects()",
+        "query()",
+        "retrieve()",
+        "update()",
+        "upsert()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-messagingchannelusage.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "MessagingChannelUsage — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-messagingchannelusage.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "ConsentType",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The level of customer consent required for your business to message a customer on this channel. Customers can opt out at any time.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "62.0",
+      "possibleValues": [
+        "Implicit Opt-In — Implicit Opt-In",
+        "Explicit Opt-In — Explicit Opt-In",
+        "Double Opt-In — Double Opt-In"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-messagingchannelusage.html#consenttype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "62.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "DeploymentStatus",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The status of the connected channel or application. If the DeploymentStatus is Active, messages can be sent or received (if permitted).",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "New — New — Admin selected the Marketing or Service application in Unified Messaging Setup, or created a new enhanced WhatsApp, Facebook Messenger, Apple Messages for Business, or LINE channel on the Messaging Settings page in Setup.",
+        "Provisioning — Provisioning — Admin clicked Connect on an application in Unified Messaging Setup, or Activate on an enhanced Messaging channel.",
+        "Active — Active — Provisioning was successful and the channel can be used to message with customers via the connected application or channel.",
+        "Error — Error — Provisioning or deprovisioning wasn’t successful. The admin can retry.",
+        "Deprovisioning — Deprovisioning — Admin clicked Disconnect on an application in Unified Messaging Setup, or Deactivate on an enhanced Messaging channel.",
+        "Disabled — Disabled — Deprovisioning was successful and the channel or application can no longer be used to message with customers."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-messagingchannelusage.html#deploymentstatus",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "DeploymentType",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Indicates whether the record is related to Service Cloud or Marketing Cloud.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Conversation — Conversation — Relating to Service Cloud.",
+        "MessagingEngagement — MessagingEngagement — Relating to Marketing Cloud.",
+        "MJ — MJ — Relating to Marketing Cloud. J stands for Journey Builder."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-messagingchannelusage.html#deploymenttype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "DisabledTime",
+      "dataType": "datetime",
+      "label": null,
+      "description": "The time the MessagingChannelUsage record entered the Disabled state after an admin clicked Disconnect or Deactivate on the application or channel.\nWhen the record is disabled, all inbound and outbound messages aren’t sent via the connected application. Any sessions with a status other than Ended or Error are automatically ended within 48 hours unless the MessagingChannelUsage record is reenabled.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-messagingchannelusage.html#disabledtime",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ErrorDetails",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "65.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-messagingchannelusage.html#errordetails",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "65.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ErrorReason",
+      "dataType": "picklist",
+      "label": null,
+      "description": "If an error occurs during connection, activation, disconnection, or deactivation of a MessagingChannelUsage record, the ErrorReason provides more information about what went wrong. For example, if an associated Service Cloud application for a Unified Messaging channel is missing a fallback queue or consent keywords, the connection attempt fails with an ErrorReason of ProvisioningError.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "DeprovisioningError — DeprovisioningError",
+        "InternalError — InternalError",
+        "InvalidSelection — InvalidSelection",
+        "ProvisioningError — ProvisioningError",
+        "WHATSAPP_DEPROV_ERR_ChannelDetailDeleteFailed_3053 — WHATSAPP_DEPROV_ERR_ChannelDetailDeleteFailed_3053",
+        "WHATSAPP_DEPROV_ERR_TemplateDeleteFailed_3052 — WHATSAPP_DEPROV_ERR_TemplateDeleteFailed_3052",
+        "WHATSAPP_DEPROV_ERR_WabaDetailDeleteFailed_3052 — WHATSAPP_DEPROV_ERR_WabaDetailDeleteFailed_3052",
+        "WHATSAPP_DEPROV_ERR_WabaDoesNotExist_3051 — WHATSAPP_DEPROV_ERR_WabaDoesNotExist_3051",
+        "WHATSAPP_DEPROV_ERR_WabaNotActive_3051 — WHATSAPP_DEPROV_ERR_WabaNotActive_3051",
+        "WHATSAPP_PROV_ERR_PhoneNumberDetailsFetchFailed_3041 — WHATSAPP_PROV_ERR_PhoneNumberDetailsFetchFailed_3041",
+        "WHATSAPP_PROV_ERR_PhoneNumberMigrationFailed_3041 — WHATSAPP_PROV_ERR_PhoneNumberMigrationFailed_3041",
+        "WHATSAPP_PROV_ERR_ProvisioningException_3040 — WHATSAPP_PROV_ERR_ProvisioningException_3040",
+        "WHATSAPP_PROV_ERR_WabaAlreadyRegisteredWithDirect_3042 — WHATSAPP_PROV_ERR_WabaAlreadyRegisteredWithDirect_3042",
+        "WHATSAPP_PROV_ERR_WabaContextMismatch_3041 — WHATSAPP_PROV_ERR_WabaContextMismatch_3041"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-messagingchannelusage.html#errorreason",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "MessagingChannelId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The enhanced Messaging channel or Unified Messaging channel that the MessagingChannelUsage record is associated with. A MessagingChannel can be associated with up to three MessagingChannelUsage records.\nThis field is a relationship field.",
+      "referenceTo": [
+        "MessagingChannel"
+      ],
+      "relationshipName": "MessagingChannel",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-messagingchannelusage.html#messagingchannelid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RoutingOverride",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Applicable only to MessagingChannelUsage records with a deployment type of MJ (Marketing Cloud). RoutingOverride indicates how messages are delivered in a unified channel where both the Service and Marketing applications are connected.\nRegardless of the RoutingOverride value, outbound messages are always handled by Service Cloud if the messaging user is engaged in an active Service Cloud messaging session. A session is considered active if its status isn’t Ended or Error.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "MJKeywordsOnly — MJKeywordsOnly — If a messaging user sends a marketing keyword that is defined in Journey Builder, Journey Builder handles the message delivery and response. If a messaging user sends a non-keyword message, Omni-Channel handles the message delivery and response.",
+        "NonSessionMessages — NonSessionMessages — If a messaging user is engaged in an active Service Cloud messaging session, Service Cloud handles message delivery and response. If the user isn’t engaged in an active session, Journey Builder handles message delivery and response."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-messagingchannelusage.html#routingoverride",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

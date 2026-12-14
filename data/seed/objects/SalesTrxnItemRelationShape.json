@@ -1,0 +1,330 @@
+{
+  "apiName": "SalesTrxnItemRelationShape",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Describes the relationship between sales transaction shape items; for example, a bundle or set.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salestrxnitemrelationshape.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "create()",
+        "describeSObjects()",
+        "getDeleted()",
+        "getUpdated()",
+        "query()",
+        "retrieve()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salestrxnitemrelationshape.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "specialAccessRules",
+      "value": [
+        "This object is available with Subscription Management, B2B Commerce, or B2C Commerce."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salestrxnitemrelationshape.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "SalesTrxnItemRelationShape — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salestrxnitemrelationshape.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "AssocSalesTrxnItemShapeId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID of the associated sales transaction shape item.\nThis field is a relationship field. In a bundle relationship, this sales transaction shape item is the bundle component.",
+      "referenceTo": [
+        "SalesTransactionItemShape"
+      ],
+      "relationshipName": "AssocSalesTrxnItemShape",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salestrxnitemrelationshape.html#assocsalestrxnitemshapeid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "AssocSalesTrxnItemShapeRole",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Describes the position of the associated sales transaction shape item in the relationship.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "BundleComponent — The associated sales transaction shape item is part of a bundle.",
+        "SetComponent — The associated sales transaction shape item is part of a set."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salestrxnitemrelationshape.html#assocsalestrxnitemshaperole",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "AssociatedItemShapePricing",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Describes how the associated sales transaction shape item is priced, relative to the main sales transaction shape item.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "IncludedInBundlePrice — The associated sales transaction shape item’s cost is $0 because it’s included in the bundle’s price.",
+        "NotIncludedInBundlePrice — The associated sales transaction shape item has a cost because it’s not included in the bundle’s price."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salestrxnitemrelationshape.html#associateditemshapepricing",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "MainSalesTrxnItemShapeId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID of the main sales transaction shape item.\nThis field is a relationship field. In a bundle relationship, this sales transaction shape item is the bundle parent.",
+      "referenceTo": [
+        "SalesTransactionItemShape"
+      ],
+      "relationshipName": "MainSalesTrxnItemShape",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salestrxnitemrelationshape.html#mainsalestrxnitemshapeid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "MainSalesTrxnItemShapeRole",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Indicates the position of the main sales transaction shape item in the relationship.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "AddOnComponent — The main sales transaction shape item is an add on component. Available in API version 58.0 and later.",
+        "Bundle — The main sales transaction shape item is the bundle parent.",
+        "Set — The main sales transaction shape item is the set parent."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salestrxnitemrelationshape.html#mainsalestrxnitemshaperole",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ProductRelationshipTypeId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID of the record that describes the relationship between the main and associated sales transaction shape items.\nThis field is a relationship field.",
+      "referenceTo": [
+        "ProductRelationshipType"
+      ],
+      "relationshipName": "ProductRelationshipType",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salestrxnitemrelationshape.html#productrelationshiptypeid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "QuantityScaleMethod",
+      "dataType": "picklist",
+      "label": null,
+      "description": "How to scale the quantity of the associated sales transaction shape item, relative to the main sales transaction shape item. The value is informative; the system doesn’t check whether the scaled quantities are correct. If this field has a non-null value, you can’t edit the associated sales transaction shape item’s quantity.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Constant — The associated sales transaction’s item quantity remains the same in relation to the main sales transaction shape item’s quantity. For example, let’s say that the main sales transaction shape item has a quantity of one and the associated sales transaction shape item has a quantity of one. If you increase the quantity of the main sales transaction shape item to two, the associated sales transaction shape item’s quantity remains at one.",
+        "Proportional (default) — The associated sales transaction’s item quantity increases or decreases based on the main sales transaction shape item’s quantity. For example, let’s say that the main sales transaction shape item has a quantity of one and the associated sales transaction shape item has a quantity of two. If you increase the quantity of the main order item to two, the associated order item’s quantity increases to four."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salestrxnitemrelationshape.html#quantityscalemethod",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "SalesTransactionShapeId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID of the related sales transaction shape.\nThis field is a relationship field.",
+      "referenceTo": [
+        "SalesTransactionShape"
+      ],
+      "relationshipName": "SalesTransactionShape",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salestrxnitemrelationshape.html#salestransactionshapeid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "SalesTrxnItemRelationShapeName",
+      "dataType": "string",
+      "label": null,
+      "description": "Name of the relationship of the sales transaction shape item.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "idLookup",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-salestrxnitemrelationshape.html#salestrxnitemrelationshapename",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

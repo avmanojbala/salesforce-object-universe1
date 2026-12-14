@@ -1,0 +1,327 @@
+{
+  "apiName": "ExtlRecShrRecordMap",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Represents the lead or opportunity being mapped between a partner and vendor for Partner Connect.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-extlrecshrrecordmap.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "describeSObjects()",
+        "getDeleted()",
+        "getUpdated()",
+        "query()",
+        "retrieve()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-extlrecshrrecordmap.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "specialAccessRules",
+      "value": [
+        "To see this object, enable Partner Connect or Partner Connect for Vendors. See Set Up Partner Connect as a Partner and Set Up Partner Connect as a Vendor in Salesforce Help."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-extlrecshrrecordmap.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "ExtlRecShrRecordMap — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-extlrecshrrecordmap.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "ExtlRecShrCnctId",
+      "dataType": "reference",
+      "label": null,
+      "description": "ID of the external record share connection.\nThis field is a relationship field.",
+      "referenceTo": [
+        "ExtlRecShrCnct"
+      ],
+      "relationshipName": "ExtlRecShrCnct",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-extlrecshrrecordmap.html#extlrecshrcnctid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ExtlRecord",
+      "dataType": "string",
+      "label": null,
+      "description": "ID of the lead or opportunity record on the external system.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-extlrecshrrecordmap.html#extlrecord",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "InboundStatus",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Status of imports and updates received.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "ImportSuccess — ImportSuccess",
+        "ImportConctExtlRecError — ImportConctExtlRecError",
+        "UpdateSuccess — UpdateSuccess",
+        "UpdateFieldMapError — UpdateFieldMapError",
+        "UpdateConctExtlRecError — UpdateConctExtlRecError",
+        "UpdateUnknownError — UpdateUnknownError"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-extlrecshrrecordmap.html#inboundstatus",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "InternalRecordId",
+      "dataType": "reference",
+      "label": null,
+      "description": "ID of the lead or opportunity record on the internal system.\nThis field is a polymorphic relationship field.",
+      "referenceTo": [
+        "Opportunity",
+        "Lead"
+      ],
+      "relationshipName": "InternalRecord",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-extlrecshrrecordmap.html#internalrecordid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "IsImported",
+      "dataType": "boolean",
+      "label": null,
+      "description": "Indicates whether the record originated on the internal system (true) or external system (false).\nThe default value is false.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-extlrecshrrecordmap.html#isimported",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "LastModifiedSent",
+      "dataType": "datetime",
+      "label": null,
+      "description": "Timestamp of the last record update between the vendor and partner. This field doesn’t capture when the result is received.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-extlrecshrrecordmap.html#lastmodifiedsent",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Name",
+      "dataType": "string",
+      "label": null,
+      "description": "For internal use only.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Autonumber",
+        "Defaulted on create",
+        "Filter",
+        "idLookup",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-extlrecshrrecordmap.html#name",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "OutboundStatus",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Status of exports, updates, and results received.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "ExportSuccess — ExportSuccess",
+        "ExportInProgress — ExportInProgress",
+        "ExportSuccessSkipped — ExportSuccessSkipped",
+        "ExportSuccessPartial — ExportSuccessPartial",
+        "ExportPublishFieldMapError — ExportPublishFieldMapError",
+        "ExportSubscribeFieldMapError — ExportSubscribeFieldMapError",
+        "ExportPublishEventError — ExportPublishEventError",
+        "ExportPublishUnknownError — ExportPublishUnknownError",
+        "ExportSubscribeUnknownError — ExportSubscribeUnknownError",
+        "ExportPublishConnectionError — ExportPublishConnectionError",
+        "UpdateInProgress — UpdateInProgress",
+        "UpdateInProgressUpdateSuccess — UpdateInProgressUpdateSuccess",
+        "UpdatePublishFieldMapErrorUpdateSubscribeRecordNotFound — UpdatePublishFieldMapErrorUpdateSubscribeRecordNotFound",
+        "UpdatePublishFieldMapError — UpdatePublishFieldMapError",
+        "UpdateSubscribeFieldMapError — UpdateSubscribeFieldMapError",
+        "UpdatePublishConnectionError — UpdatePublishConnectionError",
+        "UpdatePublishEventError — UpdatePublishEventError",
+        "UpdatePublishUnknownError — UpdatePublishUnknownError",
+        "UpdateSubscribeUnknownError — UpdateSubscribeUnknownError"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-extlrecshrrecordmap.html#outboundstatus",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "UniqueRecordKey",
+      "dataType": "string",
+      "label": null,
+      "description": "Record key used internally for indexing. If IsImported is false, then this field contains the InternalRecordId value. If IsImported is true, this field contains the ExtlRecord value.\nThis field is a calculated field.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-extlrecshrrecordmap.html#uniquerecordkey",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

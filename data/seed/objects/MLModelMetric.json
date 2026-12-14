@@ -1,0 +1,421 @@
+{
+  "apiName": "MLModelMetric",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Represents a metric or statistic about the related model, such as accuracy, precision, or RSquared. Use a model’s metrics to learn about its performance and to compare it with other models.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-mlmodelmetric.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "describeSObjects()",
+        "getDeleted()",
+        "getUpdated()",
+        "query()",
+        "retrieve()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-mlmodelmetric.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "specialAccessRules",
+      "value": [
+        "Available with Einstein Prediction Builder and Einstein Recommendation Builder."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-mlmodelmetric.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "MLModelMetric — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-mlmodelmetric.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "BasicMetricValue",
+      "dataType": "double",
+      "label": null,
+      "description": "The value of a basic metric. A basic metric is a single number. For metrics that comprise a set of graph points, see ComplexMetricValue .",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-mlmodelmetric.html#basicmetricvalue",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ComplexMetricValue",
+      "dataType": "textarea",
+      "label": null,
+      "description": "The X and Y values for a complex metric. A complex metric is a coordinate on a graph. For example, in classification models, you can use a line on a graph to create classification categories.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Nillable",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-mlmodelmetric.html#complexmetricvalue",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "DataSetType",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The type of dataset.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Baseline — Baseline",
+        "HoldOut — HoldOut",
+        "Live — Live",
+        "Model — Model",
+        "Training — Training"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-mlmodelmetric.html#datasettype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "EndTime",
+      "dataType": "datetime",
+      "label": null,
+      "description": "The date and time when the model training finished.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-mlmodelmetric.html#endtime",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "GraphType",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The type of graph.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "ConfidencePlot — ConfidencePlot",
+        "ConfusionMatrixPerThreshold — ConfusionMatrixPerThreshold",
+        "DiscountedCumulativeGainsGraph — DiscountedCumulativeGainsGraph",
+        "HitRateGraph — HitRateGraph",
+        "KBasedRankingGraph — KBasedRankingGraph",
+        "LiftPlot — LiftPlot",
+        "MeanReciprocalRankGraph — MeanReciprocalRankGraph",
+        "MultiClassConfusionMatrixPerThreshold — MultiClassConfusionMatrixPerThreshold",
+        "MultiClassMisclassifications — MultiClassMisclassifications",
+        "NormalizedDiscountedCumulativeGainsGraph — NormalizedDiscountedCumulativeGainsGraph",
+        "PrecisionGraph — PrecisionGraph",
+        "RecallGraph — RecallGraph",
+        "RegressionErrorBands — RegressionErrorBands"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-mlmodelmetric.html#graphtype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "MetricType",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The type of metric.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Accuracy — Accuracy",
+        "AveragePrecision — AveragePrecision",
+        "BalancedAccuracy — BalancedAccuracy",
+        "DiscountedCumulativeGainAtK — DiscountedCumulativeGainAtK",
+        "ExpectedTopAbsoluteRank — ExpectedTopAbsoluteRank",
+        "ExpectedTopPercentileRank — ExpectedTopPercentileRank",
+        "F1Score — F1Score",
+        "FMeasure — FMeasure",
+        "HitRateAtK — HitRateAtK",
+        "LiftBucket — LiftBucket",
+        "MeanAbsoluteError — MeanAbsoluteError",
+        "MeanAbsoluteRank — MeanAbsoluteRank",
+        "MeanAveragePrecisionAtK — MeanAveragePrecisionAtK",
+        "MeanPercentileRank — MeanPercentileRank",
+        "MeanReciprocalRank — MeanReciprocalRank",
+        "MeanReciprocalRankAtK — MeanReciprocalRankAtK",
+        "MeanTopReciprocalRank — MeanTopReciprocalRank",
+        "NormalizedDiscountedCumulativeGainsAtK — NormalizedDiscountedCumulativeGainsAtK",
+        "Precision — Precision",
+        "PrecisionAtK — PrecisionAtK",
+        "RSquared — RSquared",
+        "Recall — Recall",
+        "RecallAtK — RecallAtK",
+        "RootMeanSquaredError — RootMeanSquaredError",
+        "auPR — auPR",
+        "auROC — auROC"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-mlmodelmetric.html#metrictype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ModelId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID of the related MLModel.\nThis field is a polymorphic relationship field.",
+      "referenceTo": [
+        "MLModel",
+        "EinsteinDiscoveryModel"
+      ],
+      "relationshipName": "Model",
+      "childRelationshipName": null,
+      "polymorphic": true,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-mlmodelmetric.html#modelid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Name",
+      "dataType": "string",
+      "label": null,
+      "description": "An automatically generated ID that uniquely identifies the metric.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Autonumber",
+        "Defaulted on create",
+        "Filter",
+        "idLookup",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-mlmodelmetric.html#name",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RowCount",
+      "dataType": "int",
+      "label": null,
+      "description": "The number of rows.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-mlmodelmetric.html#rowcount",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Span",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The time span for the metric.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Day — Day",
+        "Hour — Hour",
+        "Month — Month",
+        "SinceLastAction — SinceLastAction",
+        "Week — Week"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-mlmodelmetric.html#span",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "StartTime",
+      "dataType": "datetime",
+      "label": null,
+      "description": "The date and time when the model training started.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-mlmodelmetric.html#starttime",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

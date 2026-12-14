@@ -1,0 +1,514 @@
+{
+  "apiName": "RecordAction",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Represents a relationship between a record and an action, such as a flow. Create a RecordAction for every action that you want to associate with a particular record.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-recordaction.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "create()",
+        "delete()",
+        "describeSObjects()",
+        "getDeleted()",
+        "getUpdated()",
+        "query()",
+        "retrieve()",
+        "undelete()",
+        "update()",
+        "upsert()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-recordaction.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "specialAccessRules",
+      "value": [
+        "As of Summer ’20 and later, only authenticated internal and external users can access this object."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-recordaction.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "associatedObjects",
+      "value": [
+        {
+          "name": "RecordActionHistory",
+          "introduced": null
+        }
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-recordaction.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "usage",
+      "value": "The RecordAction object works with the Actions & Recommendations component in Lightning Experience. Although this junction object can be used to create relationships between records and actions in Salesforce Classic, those relationships can’t be displayed in Salesforce Classic.\nAPI version 44.0 added a field, ActionDefinition, so that a RecordAction in future releases can support other types of actions in addition to flows. API version 44.0 and later maintain the FlowDefinition field to support processes that reference this field in earlier API versions. Upgrading an org to Winter ‘19 or later, which uses API version 44.0 or later, copies the FlowDefinition field to the ActionDefinition field. FlowDefinition will be deprecated in a future release, so use ActionDefinition instead.\nWhen an action is deleted that’s referenced in an ActionDefinition or FlowDefinition, the RecordAction object is deleted. RecordAction objects are also deleted when the associated parent record is deleted, or when a flow is paused and the current record context has changed. When an action is completed, the associated RecordAction object is also deleted.\nDeleted RecordActions are removed from the list when the page is refreshed.\nFor more information about the Actions & Recommendations component and how it works with RecordActions, see the Lightning Flow for Service Developer Guide.",
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-recordaction.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "RecordAction — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-recordaction.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "ActionDefinition",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Required in Lightning Flow for Service implementations that use version 44.0 or later of the API. The API name of the action to associate with the record; for example, the API name of a flow. Use this field rather than FlowDefinition. To distinguish a quick action from a flow with the same API name, we prepend “QuickAction” to the API name of every quick action.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-recordaction.html#actiondefinition",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "ActionType",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Required in Lightning Flow for Service implementations that use version 46.0 or later of the API. The type of action. For versions of the API prior to version 46.0, this field is set to Flow.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "Flow — Flow",
+        "QuickAction — QuickAction"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-recordaction.html#actiontype",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "FlowDefinition",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Optional in Lightning Flow for Service implementations using version 42.0 or 43.0 of the API. An upgrade to Winter ‘19 or later, which uses API version 44.0 or later, copies FlowDefinition to ActionDefinition. For versions 42.0 and 43.0, this field is the API name of the flow that’s associated with the record.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-recordaction.html#flowdefinition",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "FlowInterviewId",
+      "dataType": "reference",
+      "label": null,
+      "description": "Optional. The flow interview ID of the paused or completed flow. This field can’t be set in Process Builder.\nThis is a relationship field.",
+      "referenceTo": [
+        "FlowInterview"
+      ],
+      "relationshipName": "FlowInterview",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-recordaction.html#flowinterviewid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "IsMandatory",
+      "dataType": "boolean",
+      "label": null,
+      "description": "Optional. Specifies whether the action is mandatory. The default value is false.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "44.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-recordaction.html#ismandatory",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "44.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "IsUiRemoveHidden",
+      "dataType": "boolean",
+      "label": null,
+      "description": "Optional. Specifies whether the ability to remove the action is hidden in the UI. The default value is false. If true, the UI hides the ability to remove the action. However, actions can still be deleted using the API.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "45.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-recordaction.html#isuiremovehidden",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "45.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Order",
+      "dataType": "int",
+      "label": null,
+      "description": "Required. The order of the action among all actions associated with this record.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-recordaction.html#order",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Pinned",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Required. Specifies whether the action is pinned to the top or bottom of the component. If an action is pinned, users see the Remove option in the UI unless IsUiRemoveHidden is set to true. Possible values are:\nNone (default)\nTop\nBottom",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": "43.0",
+      "possibleValues": [
+        "None (default) — None (default)",
+        "Top — Top",
+        "Bottom — Bottom"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-recordaction.html#pinned",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "43.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "RecordId",
+      "dataType": "reference",
+      "label": null,
+      "description": "Required. Record associated with the action. In version 46.0 and above, we support most object types. To learn about supported objects, see the Lightning Flow for Service Developer’s Guide.\nThis is a relationship field.",
+      "referenceTo": [
+        "Account",
+        "Address",
+        "Asset",
+        "AssetDowntimePeriod",
+        "AssetRelationship",
+        "AssignedResource",
+        "AssociatedLocation",
+        "Campaign",
+        "CampaignMember",
+        "Case",
+        "ChangeRequest",
+        "CollaborationGroup",
+        "Contact",
+        "ContactRequest",
+        "Contract",
+        "ContractLineItem",
+        "EnhancedLetterhead",
+        "Entitlement",
+        "Incident",
+        "Lead",
+        "LiveChatTranscript",
+        "Location",
+        "MaintenanceAsset",
+        "MaintenancePlan",
+        "MessagingSession",
+        "OperatingHours",
+        "Opportunity",
+        "Order",
+        "OrderSummary",
+        "Pricebook2",
+        "PricebookEntry",
+        "Problem",
+        "Product2",
+        "ProductConsumed",
+        "ProductItem",
+        "ProductItemTransaction",
+        "ProductRequest",
+        "ProductRequestLineItem",
+        "ProductRequired",
+        "ProductTransfer",
+        "ProgramRebateType",
+        "Quote",
+        "QuoteLineItem",
+        "ResourceAbsence",
+        "ResourcePreference",
+        "ReturnOrder",
+        "ReturnOrderLineItem",
+        "Scorecard",
+        "ServiceAppointment",
+        "ServiceContract",
+        "ServiceCrew",
+        "ServiceCrewMember",
+        "ServiceResource",
+        "ServiceResourceSkill",
+        "ServiceTerritory",
+        "ServiceTerritoryLocation",
+        "ServiceTerritoryMember",
+        "Shipment",
+        "SkillRequirement",
+        "SocialPersona",
+        "SocialPost",
+        "TimeSheet",
+        "TimeSheetEntry",
+        "TimeSlot",
+        "User",
+        "VoiceCall",
+        "WorkCapacityLimit",
+        "WorkCapacityUsage",
+        "WorkOrder",
+        "WorkOrderLineItem",
+        "WorkType",
+        "WorkTypeGroup",
+        "AssetAccountParticipant",
+        "AssetContactParticipant",
+        "CarePgmEnrolleeWkOrdStep",
+        "CarePreauth",
+        "CarePreauthItem",
+        "CaseProceeding",
+        "Claim",
+        "ClaimCoverage",
+        "ClaimCoveragePaymentDetail",
+        "ClaimItem",
+        "ClinicalServiceRequest",
+        "CoverageBenefit",
+        "CoverageBenefitItem",
+        "CustomEntityDataTemplate",
+        "EngagementInteraction",
+        "InsurancePolicy",
+        "LoyaltyProgramMember",
+        "MemberPlan",
+        "PgmRebateTypBnftMapping",
+        "PlanBenefit",
+        "PlanBenefitItem",
+        "ProgramRebateTypPayoutSrc",
+        "ProgramRebateTypeBenefit",
+        "ProgramRebateTypeFilter",
+        "ProgramRebateTypePayout",
+        "PurchaserPlan",
+        "PurchaserPlanAssn",
+        "RebateClaim",
+        "RebateClaimAdjustment",
+        "RebateMemberAggregateItem",
+        "RebateMemberClaimAggregate",
+        "RebateMemberProductAggregate",
+        "RebatePartnerSpecialPrcTrm",
+        "RebatePayment",
+        "RebatePayoutAdjustment",
+        "RebateProgram",
+        "RebateProgramMember",
+        "RebateProgramMemberPayout",
+        "RebateProgramPayoutPeriod",
+        "RebatePtnrSpclPrcTrmBnft",
+        "ResidentialLoanApplication",
+        "Tenant",
+        "Vehicle",
+        "VehicleDefinition",
+        "Visit"
+      ],
+      "relationshipName": "Record",
+      "childRelationshipName": null,
+      "polymorphic": true,
+      "properties": [
+        "Create",
+        "Filter",
+        "Group",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-recordaction.html#recordid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Status",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Required. The current state of the action. Paused and unlinked statuses do not apply to quick actions. This field can’t be set in Process Builder.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Create",
+        "Defaulted on create",
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort",
+        "Update"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "New — New",
+        "Paused — Paused",
+        "Complete — Complete",
+        "Started — Started",
+        "Unlinked — Unlinked — The action was unlinked because the flow was paused and the current record for the flow interview changed."
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-recordaction.html#status",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}

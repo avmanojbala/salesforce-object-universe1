@@ -1,0 +1,646 @@
+{
+  "apiName": "SurveyResponse",
+  "label": null,
+  "pluralLabel": null,
+  "description": "Represents information about a participant’s response to a survey, such as the status of the response, the participant’s location, and when the survey was completed.",
+  "isCustom": false,
+  "cloud": null,
+  "provenance": {
+    "source": "officially_documented",
+    "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-surveyresponse.html",
+    "lastVerified": "2026-12-14",
+    "apiVersion": null,
+    "availability": "available",
+    "verification": "verified"
+  },
+  "notes": null,
+  "apiProperties": [
+    {
+      "name": "supportedCalls",
+      "value": [
+        "describeLayout()",
+        "describeSObjects()",
+        "getDeleted()",
+        "getUpdated()",
+        "query()",
+        "retrieve()",
+        "undelete()"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-surveyresponse.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "name": "associatedObjects",
+      "value": [
+        {
+          "name": "SurveyResponseChangeEvent",
+          "introduced": null
+        }
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-surveyresponse.html",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ],
+  "documentationReferences": [
+    {
+      "title": "SurveyResponse — Standard Object Reference",
+      "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-surveyresponse.html",
+      "kind": "object_reference",
+      "apiVersion": null
+    }
+  ],
+  "fields": [
+    {
+      "apiName": "CompletionDateTime",
+      "dataType": "datetime",
+      "label": null,
+      "description": "The date and time that the participant completed the survey.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-surveyresponse.html#completiondatetime",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "DataMapperExecutionStatus",
+      "dataType": "picklist",
+      "label": null,
+      "description": "Status of all the survey data maps after a response is received. This field is available in API v49.0 and later, with Feedback Management - Starter and Feedback Management - Growth licenses.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": "49.0",
+      "possibleValues": [
+        "Pending — Pending",
+        "InProgress — InProgress",
+        "Success — Success",
+        "Error — Error"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-surveyresponse.html#datamapperexecutionstatus",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "49.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "InterviewGuid",
+      "dataType": "string",
+      "label": null,
+      "description": "An automatically-generated, unique ID for a saved survey response.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "idLookup",
+        "Nillable"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-surveyresponse.html#interviewguid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "InterviewId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID of the FlowInterview object that’s associated with this response.",
+      "referenceTo": [
+        "FlowInterview"
+      ],
+      "relationshipName": "Interview",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "44.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-surveyresponse.html#interviewid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "44.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "InvitationId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID of the SurveyInvitation object that’s associated with this response.",
+      "referenceTo": [
+        "SurveyInvitation"
+      ],
+      "relationshipName": "Invitation",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-surveyresponse.html#invitationid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "IpAddress",
+      "dataType": "string",
+      "label": null,
+      "description": "The IP address of the device the participant used to take the survey.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-surveyresponse.html#ipaddress",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Language",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The language that the participant used to complete the survey.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": [
+        "af — af — Afrikaans",
+        "ar — ar — Arabic",
+        "ar_AE — ar_AE — Arabic (United Arab Emirates)",
+        "ar_BH — ar_BH — Arabic (Bahrain)",
+        "ar_DZ — ar_DZ — Arabic (Algeria)",
+        "ar_EG — ar_EG — Arabic (Egypt)",
+        "ar_IQ — ar_IQ — Arabic (Iraq)",
+        "ar_JO — ar_JO — Arabic (Jordan)",
+        "ar_KW — ar_KW — Arabic (Kuwait)",
+        "ar_LB — ar_LB — Arabic (Lebanon)",
+        "ar_LY — ar_LY — Arabic (Libya)",
+        "ar_MA — ar_MA — Arabic (Morocco)",
+        "ar_OM — ar_OM — Arabic (Oman)",
+        "ar_QA — ar_QA — Arabic (Qatar)",
+        "ar_SA — ar_SA — Arabic (Saudi Arabia)",
+        "ar_SD — ar_SD — Arabic (Sudan)",
+        "ar_SY — ar_SY — Arabic (Syria)",
+        "ar_TN — ar_TN — Arabic (Tunisia)",
+        "ar_YE — ar_YE — Arabic (Yemen)",
+        "bg — bg — Bulgarian",
+        "bn — bn — Bengali",
+        "bs — bs — Bosnian",
+        "ca — ca — Catalan",
+        "cs — cs — Czech",
+        "cy — cy — Welsh",
+        "da — da — Danish",
+        "de — de — German",
+        "de_AT — de_AT — German (Austria)",
+        "de_BE — de_BE — German (Belgium)",
+        "de_CH — de_CH — German (Switzerland)",
+        "de_LU — de_LU — German (Luxembourg)",
+        "el — el — Greek",
+        "en_AU — en_AU — English (Australian)",
+        "en_CA — en_CA — English (Canadian)",
+        "en_GB — en_GB — English (UK)",
+        "en_HK — en_HK — English (Hong Kong)",
+        "en_IE — en_IE — English (Ireland)",
+        "en_IN — en_IN — English (Indian)",
+        "en_MY — en_MY — English (Malaysian)",
+        "en_NZ — en_NZ — English (New Zealand)",
+        "en_PH — en_PH — English (Philippines)",
+        "en_SG — en_SG — English (Singapore)",
+        "en_US — en_US — English",
+        "en_ZA — en_ZA — English (South Africa)",
+        "es — es — Spanish",
+        "es_AR — es_AR — Spanish (Argentina)",
+        "es_BO — es_BO — Spanish (Bolivia)",
+        "es_CL — es_CL — Spanish (Chile)",
+        "es_CO — es_CO — Spanish (Colombia)",
+        "es_CR — es_CR — Spanish (Costa Rica)",
+        "es_DO — es_DO — Spanish (Dominican Republic)",
+        "es_EC — es_EC — Spanish (Ecuador)",
+        "es_GT — es_GT — Spanish (Guatemala)",
+        "es_HN — es_HN — Spanish (Honduras)",
+        "es_MX — es_MX — Spanish (Mexico)",
+        "es_NI — es_NI — Spanish (Nicaragua)",
+        "es_PA — es_PA — Spanish (Panama)",
+        "es_PE — es_PE — Spanish (Peru)",
+        "es_PR — es_PR — Spanish (Puerto Rico)",
+        "es_PY — es_PY — Spanish (Paraguay)",
+        "es_SV — es_SV — Spanish (El Salvador)",
+        "es_US — es_US — Spanish (United States)",
+        "es_UY — es_UY — Spanish (Uruguay)",
+        "es_VE — es_VE — Spanish (Venezuela)",
+        "et — et — Estonian",
+        "eu — eu — Basque",
+        "fa — fa — Farsi",
+        "fi — fi — Finnish",
+        "fr — fr — French",
+        "fr_BE — fr_BE — French (Belgium)",
+        "fr_CA — fr_CA — French (Canadian)",
+        "fr_CH — fr_CH — French (Switzerland)",
+        "fr_LU — fr_LU — French (Luxembourg)",
+        "ga — ga — Irish",
+        "gu — gu — Gujarati",
+        "hi — hi — Hindi",
+        "hr — hr — Croatian",
+        "hu — hu — Hungarian",
+        "hy — hy — Armenian",
+        "in — in — Indonesian",
+        "is — is — Icelandic",
+        "it — it — Italian",
+        "it_CH — it_CH — Italian (Switzerland)",
+        "iw — iw — Hebrew",
+        "ja — ja — Japanese",
+        "ka — ka — Georgian",
+        "kn — kn — Kannada",
+        "ko — ko — Korean",
+        "lb — lb — Luxembourgish",
+        "lt — lt — Lithuanian",
+        "lv — lv — Latvian",
+        "mi — mi — Te reo",
+        "mk — mk — Macedonian",
+        "ml — ml — Malayalam",
+        "mr — mr — Marathi",
+        "ms — ms — Malay",
+        "mt — mt — Maltese",
+        "my — my — Burmese",
+        "nl_BE — nl_BE — Dutch (Belgium)",
+        "nl_NL — nl_NL — Dutch",
+        "no — no — Norwegian",
+        "pl — pl — Polish",
+        "pt_BR — pt_BR — Portuguese (Brazil)",
+        "pt_PT — pt_PT — Portuguese (European)",
+        "rm — rm — Romansh",
+        "ro — ro — Romanian",
+        "ro_MD — ro_MD — Romanian (Moldova)",
+        "ru — ru — Russian",
+        "sh — sh — Serbian (Latin)",
+        "sh_ME — sh_ME — Montenegrin",
+        "sk — sk — Slovak",
+        "sl — sl — Slovene",
+        "sq — sq — Albanian",
+        "sr — sr — Serbian (Cyrillic)",
+        "sv — sv — Swedish",
+        "sw — sw — Swahili",
+        "ta — ta — Tamil",
+        "te — te — Telugu",
+        "th — th — Thai",
+        "tl — tl — Tagalog",
+        "tr — tr — Turkish",
+        "uk — uk — Ukrainian",
+        "ur — ur — Urdu",
+        "vi — vi — Vietnamese",
+        "xh — xh — Xhosa",
+        "zh_CN — zh_CN — Chinese (Simplified)",
+        "zh_HK — zh_HK — Chinese (Hong Kong)",
+        "zh_SG — zh_SG — Chinese (Singapore)",
+        "zh_TW — zh_TW — Chinese (Traditional)",
+        "zu — zu — Zulu"
+      ],
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-surveyresponse.html#language",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Latitude",
+      "dataType": "double",
+      "label": null,
+      "description": "The latitude of the participant’s location.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-surveyresponse.html#latitude",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Location",
+      "dataType": "location",
+      "label": null,
+      "description": "The latitude and longitude coordinates of the participant’s location.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Nillable"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-surveyresponse.html#location",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Longitude",
+      "dataType": "double",
+      "label": null,
+      "description": "The longitude of the participant’s location.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-surveyresponse.html#longitude",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Name",
+      "dataType": "string",
+      "label": null,
+      "description": "The name of the participant.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "idLookup",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-surveyresponse.html#name",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "Status",
+      "dataType": "picklist",
+      "label": null,
+      "description": "The status of the survey. Possible values include:\nNotStarted — The participant hasn’t opened the survey.\nStarted — The participant has opened the survey.\nPaused — The participant has paused the survey. Paused isn’t available for invitations in which either OptionsAllowParticipantAccessTheirResponse or OptionsCollectAnonymousResponse is true.\nPartiallyCompleted — The participant has partially completed the survey.\nCompleted — The participant has completed the survey.",
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Restricted picklist",
+        "Sort"
+      ],
+      "introducedIn": "63.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-surveyresponse.html#status",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "63.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "SubmitterId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID of the Salesforce user, contact, or lead who completed the survey.",
+      "referenceTo": [
+        "Contact",
+        "Lead",
+        "User"
+      ],
+      "relationshipName": "Submitter",
+      "childRelationshipName": null,
+      "polymorphic": true,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-surveyresponse.html#submitterid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "SurveyId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID of the survey that the participant completed.",
+      "referenceTo": [
+        "Survey"
+      ],
+      "relationshipName": "Survey",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": "42.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-surveyresponse.html#surveyid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "42.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "SurveyResponseOfflineId",
+      "dataType": "reference",
+      "label": null,
+      "description": null,
+      "referenceTo": [
+        "SurveyResponseOffline"
+      ],
+      "relationshipName": "SurveyResponseOffline",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Nillable",
+        "Sort"
+      ],
+      "introducedIn": "63.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-surveyresponse.html#surveyresponseofflineid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "63.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "SurveyVersionId",
+      "dataType": "reference",
+      "label": null,
+      "description": "The ID of the version of the survey that the participant completed.",
+      "referenceTo": [
+        "SurveyVersion"
+      ],
+      "relationshipName": "SurveyVersion",
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Filter",
+        "Group",
+        "Sort"
+      ],
+      "introducedIn": "41.0",
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-surveyresponse.html#surveyversionid",
+        "lastVerified": "2026-12-14",
+        "apiVersion": "41.0",
+        "availability": "available",
+        "verification": "verified"
+      }
+    },
+    {
+      "apiName": "XyzEncoded",
+      "dataType": "string",
+      "label": null,
+      "description": null,
+      "referenceTo": null,
+      "relationshipName": null,
+      "childRelationshipName": null,
+      "polymorphic": false,
+      "properties": [
+        "Nillable"
+      ],
+      "introducedIn": null,
+      "possibleValues": null,
+      "provenance": {
+        "source": "officially_documented",
+        "docUrl": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-surveyresponse.html#xyzencoded",
+        "lastVerified": "2026-12-14",
+        "apiVersion": null,
+        "availability": "available",
+        "verification": "verified"
+      }
+    }
+  ]
+}
