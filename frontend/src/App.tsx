@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { api } from './api';
 import { Globe } from './Globe';
 import { DetailPanel } from './DetailPanel';
+import { CloudView } from './CloudView';
 import type { CatalogInfo, Graph, ObjectDetail, SearchResult } from './types';
 
 export default function App() {
@@ -49,6 +50,7 @@ export default function App() {
   }, [query]);
 
   const pick = (id: string) => { setSelected(id); setQuery(''); setResults(null); };
+  const activeCloud = catalog?.clouds.find((c) => c.id === cloud) ?? null;
   const ver = catalog?.apiVersions.find((v) => v.version === version);
 
   if (error) return <div className="fatal" role="alert">Could not load the local catalog: {error}<br />Run <code>npm run db:build</code> and restart the server.</div>;
@@ -86,9 +88,12 @@ export default function App() {
       </div>
 
       <main>
-        <div className="globe" ref={host} />
+        <div className="stage">
+          <div className="globe" ref={host} />
+          {activeCloud && graph && <CloudView cloud={activeCloud} graph={graph} selected={selected} onSelect={setSelected} onClose={() => { setCloud(null); }} />}
+          {!detail && !activeCloud && <div className="hint">Drag to rotate · scroll to zoom · click an object</div>}
+        </div>
         {detail && <DetailPanel obj={detail} version={version} clouds={catalog.clouds} known={known} onNavigate={(n) => setSelected(n)} onClose={() => setSelected(null)} />}
-        {!detail && <div className="hint">Drag to rotate · scroll to zoom · click an object</div>}
       </main>
 
       <footer>
