@@ -105,7 +105,15 @@ data/seed/*.json  ──(npm run db:build)──►  data/catalog.db  ──► 
 - Not covered: custom objects, managed-package objects, org-specific configuration.
 
 ## Features
-- 3D globe with search, cloud filter (including "Not classified"), hover and select
+- 3D globe with search, cloud filter (including "Not classified"), hover and select (the cloud filter also opens the 2D cloud view below)
+- **2D cloud view:** click a cloud chip (for example *Sales Cloud*) at the top left to replace the globe with a 2D relationship diagram.
+  - Large dots are the objects classified in that cloud. Smaller muted dots on the outer ring are related objects from other clouds or not classified.
+  - Arrows point from the object that holds the lookup/master-detail field to the object it references. Hover an object to highlight its links.
+  - Scroll to zoom, drag to pan, and use *Reset* or *Back to globe* (or *All clouds*) to return.
+  - Only the 40 most-connected related objects are drawn; the legend says how many were left out.
+  - Click any object to open the same detail panel as on the globe.
+  - *Not classified* (about 1,800 objects) still filters the globe only, because that many objects would not be readable as a diagram.
+  - Cloud membership comes only from the curation file `data/curation/curation.json`; objects without an entry are shown as not classified, never guessed.
 - Object detail panel: fields, relationships (parents/children), provenance
 - **Export:** *Export JSON* (whole catalog) in the header, *Fields CSV* per object (formula-injection safe)
 - Read-only API: `/api/catalog`, `/api/objects/:name?version=60.0`, `/api/objects/:name/export.csv?version=60.0`
